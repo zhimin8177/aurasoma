@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f1f7">
+<title>Aura-soma 测能量</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pearl:#f3f1f7; --surface:#ffffff; --ink:#231d35; --muted:#6d6781; --line:#e4e0ec; --lilac:#f4f0f9;
+  --plum:#4e2a6b; --plum-deep:#3c1f54; --ring:rgba(123,79,176,.18);
+  --latin:"Cormorant Garamond",serif;
+  --display:"Noto Serif SC",serif;
+  --body:"Noto Sans SC",sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --lift:0 1px 2px rgba(35,29,53,.05),0 18px 40px -26px rgba(78,42,107,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--pearl);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.35}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+html,body,button,a,input,label{touch-action:manipulation}
+button,.btn{-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.latin{font-family:var(--latin);font-weight:600;letter-spacing:.01em}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:15px 20px;font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--plum);color:#fff;cursor:pointer;box-shadow:0 10px 24px -14px rgba(60,31,84,.9);transition:transform .16s var(--ease-out),background-color .2s,opacity .2s}
+.btn:active{transform:scale(.97);background:var(--plum-deep)}
+.btn[disabled]{opacity:.32;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.alt{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500;letter-spacing:.02em}
+.btn.alt:active{background:var(--lilac)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:active{box-shadow:0 4px 12px -8px rgba(60,31,84,.9)}
+.ripple{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.38);transform:scale(0);animation:ripple .55s var(--ease-out) forwards}
+.btn.alt .ripple{background:rgba(123,79,176,.18)}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.notice{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(30,22,44,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:notice-in .22s var(--ease-out)}
+.notice[hidden]{display:none}
+.notice-card{width:100%;max-width:320px;background:var(--surface);border-radius:22px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px -24px rgba(40,20,60,.55);animation:notice-pop .32s var(--ease-out)}
+.notice-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--lilac);color:var(--plum);font-size:26px;font-weight:700}
+.notice-card h3{margin:0 0 8px;font-family:var(--display);font-size:20px}
+.notice-card p{white-space:pre-line;margin:0 0 18px;font-size:15px;line-height:1.7;color:var(--muted)}
+@keyframes notice-in{from{opacity:0}}
+@keyframes notice-pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.bottle{display:block;aspect-ratio:48/78;background:#fff url(sprite.jpg) no-repeat;background-size:1800% 700%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="hero">
+
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.hero.leaving{opacity:0;transform:translateY(-14px) scale(.985)}
+[data-view="flow"] .hero{display:none}
+.hero .brand{position:absolute;top:calc(18px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.32em;color:var(--muted);z-index:2}
+.stage{position:relative;flex:1;min-height:300px;max-height:112vw}
+.stage canvas{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease-out)}
+.stage.live canvas{opacity:1}
+.stage.live .still{opacity:0}
+.still{position:absolute;inset:0;transition:opacity .7s var(--ease-out)}
+.still::before{content:"";position:absolute;left:50%;top:52%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(201,182,228,.34) 42%,transparent);background:radial-gradient(closest-side,rgba(255,255,255,.95),color-mix(in srgb,var(--glow,#c9b6e4) 24%,transparent) 45%,transparent 72%)}
+.cb{position:absolute;width:76px;height:134px;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%;opacity:var(--o)}
+.cb::before{content:"";position:absolute;left:50%;top:0;width:26px;height:25px;margin-left:-13px;border-radius:3px 3px 2px 2px;background:repeating-linear-gradient(90deg,#e4e0ec 0 2px,#fff 2px 4px);box-shadow:inset 0 0 0 1px rgba(35,29,53,.16)}
+.cb b{position:absolute;left:0;right:0;top:28px;bottom:0;border-radius:7px;border:3px solid rgba(255,255,255,.6);border-bottom-width:5px;background:linear-gradient(var(--t) 50%,var(--b) 50%) padding-box;box-shadow:0 0 0 1px rgba(35,29,53,.14),inset 7px 0 0 -2px rgba(255,255,255,.35),0 14px 18px -14px rgba(35,29,53,.5)}
+.hero-copy{position:relative;padding:0 28px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.hero h1{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero h1 .latin{font-style:italic;font-weight:500;font-size:50px;line-height:1;letter-spacing:-.01em}
+.hero h1 .han{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.5em;margin-right:-.5em;line-height:1.6}
+.hero .line{color:var(--muted);font-size:15px;margin:6px 0 20px}
+.hero .btn{max-width:300px}
+.hero .hint{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-top:10px;min-height:20px;opacity:0;transition:opacity .5s .4s}
+.stage.live + .hero-copy .hint{opacity:.85}
+</style>
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <p class="brand">LOVE &amp; LIGHT</p>
+  <div class="stage" id="hero-stage"><div class="still" id="still" aria-hidden="true"></div></div>
+  <div class="hero-copy">
+    <h1 id="hero-title"><span class="latin">Aura-soma</span><span class="han">测能量</span></h1>
+    <p class="line">颜色会说话，来看看你现在的能量。</p>
+    <button class="btn" type="button" id="start">开始</button>
+    <p class="hint" aria-hidden="true">左右滑动，转转看</p>
+  </div>
+</section>
+
+<style>
+.wrap{max-width:460px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 44px;display:flex;flex-direction:column;gap:18px}
+[data-view="hero"] .wrap{display:none}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:36px}
+.brand{font-size:11px;color:var(--muted);letter-spacing:.32em;margin-right:-.32em}
+.step{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;justify-self:end;letter-spacing:.04em}
+.back{justify-self:start;background:none;border:0;padding:6px 8px 6px 0;color:var(--muted);font-size:14px;cursor:pointer;transition:color .2s}
+.back:active{color:var(--ink)}
+.back[hidden]{visibility:hidden;display:block}
+.bar{list-style:none;margin:-8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bar li{height:3px;border-radius:2px;background:var(--line);transition:background-color .35s var(--ease-out),box-shadow .35s}
+.bar li.done{background:var(--c)}
+.bar li.now{box-shadow:0 0 8px var(--c)}
+.screen{display:none;flex-direction:column;gap:18px}
+.screen.on{display:flex;animation:enter .34s var(--ease-out) both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:30px;letter-spacing:.02em}
+h2{font-size:24px;letter-spacing:.01em}
+.lead{color:var(--muted);font-size:15px;margin-top:-8px}
+.card{background:var(--surface);border-radius:22px;padding:22px;box-shadow:var(--lift)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.opt{position:relative;display:block;width:100%;text-align:left;background:var(--surface);border:0;border-radius:18px;padding:16px 56px 16px 18px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .16s var(--ease-out),box-shadow .2s,background-color .2s}
+.opt:active{transform:scale(.98)}
+.opt::after{content:"";position:absolute;right:18px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .2s,box-shadow .2s}
+.opt b{display:block;font-size:17px;font-weight:700;line-height:1.5}
+.opt small{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-top:2px}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--plum);background:#fbf9fd}
+.opt[aria-pressed="true"]::after{background:radial-gradient(circle,#fff 0 3px,var(--plum) 3.5px);box-shadow:none}
+</style>
+<div class="wrap" id="flow">
+  <div class="top">
+    <button class="back" id="back" type="button" hidden>‹ 上一步</button>
+    <span class="brand">LOVE &amp; LIGHT</span>
+    <span class="step" id="stepno">第 1 / 7 步</span>
+  </div>
+  <ol class="bar" id="bar" aria-hidden="true"><li style="--c:#e0473c"></li><li style="--c:#f08a2c"></li><li style="--c:#e9b824"></li><li style="--c:#3fa66b"></li><li style="--c:#2f86c8"></li><li style="--c:#4b4fb0"></li><li style="--c:#8a4fb4"></li></ol>
+
+  <style>
+  .field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+  .field input{width:100%;min-height:52px;background:#fbfafd;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink);transition:border-color .2s,box-shadow .2s,background-color .2s;-webkit-appearance:none;appearance:none}
+  .field input::placeholder{color:#a9a3b8}
+  .field input:focus{outline:0;border-color:var(--plum);background:#fff;box-shadow:0 0 0 4px var(--ring)}
+  .birthday{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+  .birthday select{width:100%;min-height:52px;background:#fbfafd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7290' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid var(--line);border-radius:14px;padding:12px 28px 12px 14px;font:inherit;font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+  .birthday select:invalid,.birthday select.empty{color:#a9a3b8}
+  .birthday select:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 4px var(--ring)}
+  .field.missing input,.field.missing select,.field.missing .opt{border-color:#d9534f}
+  .field.missing > span,.field.missing{color:#c0392b}
+  .gender{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gender .opt{text-align:center;padding:12px}
+  .gender .opt::after{display:none}
+  .gender .opt b{font-size:17px}
+  #s1 .card{gap:18px}
+  </style>
+  <section class="screen on" id="s1">
+    <h2>先认识一下你</h2>
+    <div class="card stack">
+      <label class="field" for="f-name">名字<input id="f-name" type="text" autocomplete="name" maxlength="30"></label>
+      <label class="field" for="f-phone">电话号码<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="例如 012-345 6789"></label>
+      <div class="field"><span>生日</span><div class="birthday"><select id="f-year" aria-label="出生年份"><option value="">年</option></select><select id="f-month" aria-label="出生月份"><option value="">月</option></select><select id="f-day" aria-label="出生日期"><option value="">日</option></select></div></div>
+      <div class="field"><span>性别</span><div class="gender" id="f-gender"></div></div>
+    </div>
+    <button class="btn" type="button" id="f-next">下一步</button>
+  </section>
+
+  <style>
+  #s2 h1 .latin{font-style:italic;font-weight:500;font-size:1.3em}
+  .intro{display:flex;flex-direction:column;gap:14px;padding:26px 22px}
+  .intro .hello{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.3}
+  .intro p{font-size:16px;line-height:1.95;text-wrap:pretty}
+  .intro b{font-family:var(--latin);font-weight:600;font-size:1.6em;line-height:1;color:var(--plum);padding:0 2px}
+  .intro .kicker{font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+  .four{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .four li{position:relative;background:var(--lilac);border-radius:14px;padding:12px 12px 12px 30px;font-size:15px;line-height:1.5;font-weight:500}
+  .four li::before{content:"";position:absolute;left:13px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .motto{font-family:var(--display);font-weight:700;font-size:20px;text-align:center;display:flex;align-items:center;gap:14px;padding-top:6px}
+  .motto::before,.motto::after{content:"";flex:1;height:1px;background:var(--line)}
+  </style>
+  <section class="screen" id="s2">
+    <h1><span class="latin">Aura-soma</span> 测能量</h1>
+    <div class="card intro">
+      <p class="hello">Aura-soma 是什么？</p>
+      <p>来自英国的色彩能量系统，由维琪奶奶 Vicky&nbsp;Wall 创立，现在由 Mike&nbsp;Booth 带领。</p>
+      <p><b>40</b> 多年来，在全世界 <b>90</b> 多个国家被使用，在马来西亚也陪伴大家 <b>16</b> 年了。</p>
+      <p>每一瓶平衡油都有上下两层颜色，用全天然的 bio-dynamic organic 成分和水晶能量调成。</p>
+      <p class="kicker">不同的产品，主要帮你：</p>
+      <ul class="four"><li style="--c:#e9b824">改善想法意识</li><li style="--c:#e0473c">改善身体的能量</li><li style="--c:#8a4fb4">改善磁场的能量</li><li style="--c:#2f86c8">改善空间的能量</li></ul>
+      <p>让我们活出最好的自己，也更顺利地完成自己的目标。</p>
+      <p>你被哪一瓶吸引，往往说出了你现在的状态。</p>
+      <p class="motto">因为『你就是你的选择』</p>
+    </div>
+    <button class="btn" type="button" data-go="3">开始测试</button>
+  </section>
+
+  <section class="screen" id="s3">
+    <h2>你现在最想改善哪一方面？</h2>
+    <p class="lead">选一个你最在意的就好。</p>
+    <div class="stack" id="problems"></div>
+    <button class="btn" type="button" id="p-next" disabled>下一步</button>
+  </section>
+
+  <style>
+  #s4{gap:12px}
+  .ritual{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.7;text-align:center;transition:opacity .5s var(--ease-out)}
+  .board{position:relative;overflow:hidden;background:var(--surface);border-radius:16px;padding:9px 6px 4px;box-shadow:var(--lift)}
+  .veil{position:absolute;inset:0;z-index:2;border:0;margin:0;padding:22px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--ink);
+    background:radial-gradient(120% 90% at 50% 40%,#fffdfa 0%,#f6f1fb 60%,#eee6f6 100%)}
+  .veil[disabled]{pointer-events:none}
+  .snow{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+  .veil[hidden]{display:none}
+  .veil-text{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.8;color:var(--muted)}
+  .veil-text b{font-family:var(--display);font-weight:700;font-size:21px;color:var(--ink)}
+  #s4:not(.revealed) .ritual,#s4:not(.revealed) .dock{opacity:0;visibility:hidden}
+  #s4 .dock{transition:opacity .5s var(--ease-out)}
+  .grid{display:grid;grid-template-columns:repeat(18,1fr);gap:4px 2px}
+  .cell{background:none;border:0;padding:0;margin:0;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;color:var(--ink);min-width:0;border-radius:3px;transition:transform .12s var(--ease-out)}
+  .cell:active{transform:scale(.92)}
+  .cell span{font-family:var(--body);font-size:6.5px;line-height:1.5;text-align:center;font-weight:700;white-space:nowrap;letter-spacing:-.02em}
+  .cell[aria-pressed="true"]{outline:2px solid var(--plum);outline-offset:1px}
+  .cell[aria-pressed="true"] span{color:var(--plum)}
+  .dock{display:flex;flex-direction:column;gap:10px}
+  .pick{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 2px}
+  .pick .bottle{width:36px;flex:none;border-radius:4px}
+  .pick strong{font-family:var(--latin);font-weight:600;font-size:30px;line-height:1.1}
+  .pick .hint{font-size:14px;color:var(--muted);line-height:1.5}
+  .pick .txt{flex:1}
+  .nudge{display:flex;gap:6px}
+  .nudge button,.mrow button{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:18px;cursor:pointer;transition:transform .14s var(--ease-out),background-color .2s}
+  .nudge button:active,.mrow button:active{transform:scale(.92);background:var(--lilac)}
+  .nudge button[disabled]{opacity:.35}
+  .typein{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+  .typein input,.mrow input{height:44px;text-align:center;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s}
+  .typein input{width:96px}
+  .typein input:focus,.mrow input:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 4px var(--ring)}
+  </style>
+  <section class="screen" id="s4">
+    <p class="ritual">第一眼看到的瓶子号码，就是你的选择。</p>
+    <div class="board"><div class="grid" id="grid"></div><button class="veil" id="veil" type="button"><span class="veil-text"><b>闭上眼睛，深呼吸。</b><span>睁开眼睛点一下这里，<br>选择你第一眼看到的瓶子号码。</span></span></button></div>
+    <div class="dock">
+      <div class="pick" id="pick">
+        <div class="txt"><span class="hint">点一下你第一眼看到的那一瓶。</span></div>
+      </div>
+      <label class="typein" for="b-num">或者直接打号码 B<input id="b-num" type="text" inputmode="numeric" maxlength="3" placeholder="0–123"></label>
+      <button class="btn" type="button" id="b-next" disabled>看解读</button>
+    </div>
+  </section>
+
+  <style>
+  .read{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 22px 24px;overflow:hidden}
+  .reveal{position:relative;align-self:stretch;height:232px;margin:0 -22px;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 62% at 50% 52%,#f1ecf7,#fff);background:radial-gradient(60% 62% at 50% 52%,color-mix(in srgb,var(--c2,#e9e3f3) 30%,#fff),#fff)}
+  .reveal canvas{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease-out)}
+  .reveal.live canvas{opacity:1}
+  .reveal .bottle{width:92px;border-radius:6px;transition:opacity .4s}
+  .reveal.live .bottle{opacity:0}
+  .read .id{font-family:var(--latin);font-weight:600;font-size:44px;line-height:1;margin-top:4px}
+  .read .cap{font-size:13px;color:var(--muted);letter-spacing:.08em}
+  .read h2{font-size:19px;color:var(--plum);margin-top:20px;align-self:stretch;display:flex;align-items:center;gap:14px}
+  .read h2::before,.read h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .lines{list-style:none;margin:6px 0 0;padding:0;align-self:stretch;display:flex;flex-direction:column}
+  .lines li{font-size:17px;line-height:1.85;padding:12px 0;border-top:1px solid var(--line)}
+  .lines li.loading{color:var(--muted);animation:breathe 1.4s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.45}}
+  .lines li:first-child{border-top:0;padding-top:4px}
+  .lines li:last-child{padding-bottom:0}
+  </style>
+  <section class="screen" id="s5">
+    <div class="card read">
+      <div class="reveal" id="r-stage"><i class="bottle" id="r-img"></i></div>
+      <span class="id latin" id="r-id">B0</span>
+      <span class="cap">你第一眼选的瓶子</span>
+      <h2>你当下的情绪</h2>
+      <ul class="lines" id="r-text"></ul>
+    </div>
+    <button class="btn" type="button" data-go="6">继续</button>
+  </section>
+
+  <style>
+  .months{display:none;flex-direction:column;gap:14px;background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--lift)}
+  .months.on{display:flex;animation:enter .3s var(--ease-out) both}
+  .months label{font-size:15px;font-weight:500}
+  .mrow{display:flex;align-items:center;gap:10px}
+  .mrow button{width:46px;height:46px;font-size:20px}
+  .mrow input{width:84px;height:46px;font-size:20px}
+  </style>
+  <section class="screen" id="s6">
+    <h2>你用过 Aura-soma 平衡油吗？</h2>
+    <div class="stack" id="usage"></div>
+    <div class="months" id="months">
+      <label for="m-val">停了大概多久？</label>
+      <div class="mrow"><button type="button" id="m-dec" aria-label="减 1 个月">−</button><input id="m-val" type="text" inputmode="numeric" maxlength="3" placeholder="6"><span>个月</span><button type="button" id="m-inc" aria-label="加 1 个月">+</button></div>
+      <button class="btn" type="button" id="m-next" disabled>看推荐</button>
+    </div>
+  </section>
+
+  <style>
+  .eyebrow{font-size:13px;color:var(--muted);letter-spacing:.08em}
+  .rec{display:flex;gap:16px;align-items:center}
+  .rec .pair{display:flex;gap:8px;flex:none;padding:10px 12px;border-radius:16px;background:radial-gradient(closest-side,#f1ebf8,transparent)}
+  .rec .pair:empty{display:none}
+  .rec .bottle{width:42px;border-radius:4px}
+  .rec h2{font-family:var(--display);font-size:24px}
+  .rec .sub{font-size:14px;color:var(--muted);line-height:1.7;margin-top:4px}
+  .send{gap:14px;padding:22px 18px}
+  .send .btn{font-size:16px;letter-spacing:.02em;padding:14px 12px}
+  .send > p{font-size:16px}
+  .send textarea{width:100%;border:0;border-radius:14px;background:var(--lilac);padding:14px 16px;font-size:14px;line-height:1.75;resize:none;color:var(--ink)}
+  .wa{background:#128c4a;box-shadow:0 10px 24px -14px rgba(18,140,74,.9)}
+  .wa:active{background:#0e7a40}
+  </style>
+  <section class="screen" id="s7">
+    <div class="card stack">
+      <span class="eyebrow">给你的推荐</span>
+      <div class="rec"><div class="pair" id="rec-img"></div><div><h2 id="rec-title"></h2><p class="sub" id="rec-sub"></p></div></div>
+    </div>
+    <div class="card stack send">
+      <p>把结果发给我们，咨商师会再跟你慢慢聊。</p>
+      <textarea id="msg" rows="6" readonly aria-label="要发送的结果"></textarea>
+      <div class="stack" id="cta"></div>
+    </div>
+  </section>
+</div>
+<div class="notice" id="notice" hidden role="dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-card">
+    <div class="notice-icon" id="notice-icon" aria-hidden="true">✓</div>
+    <h3 id="notice-title"></h3>
+    <p id="notice-text"></p>
+    <div class="stack">
+      <a class="btn" id="notice-action" hidden></a>
+      <button class="btn" type="button" id="notice-close">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const CONFIG = {
+  instagram: "lovenlight_malaysia",
+  whatsappNumber: "60175684899",
+  whatsappLink: "https://wa.link/yb1aip",
+  saveUrl: "https://script.google.com/macros/s/AKfycbxjh2T2pyP31XCCQtTw6l3-eJJ4wXsTtpLdHfBOn1rqXLdPZPq9Go9CT3WbCv-ZQJ1Amg/exec",
+  problems: [
+    { id: "relationship", title: "与伴侣的关系", sub: "想要男朋友/老公在乎自己" },
+    { id: "career", title: "事业财运问题", sub: "想增加生意量/财运顺顺利利" },
+    { id: "healing", title: "自我疗愈 情绪问题", sub: "想要脾气变好/开开心心" }
+  ],
+  usage: [
+    { id: "never", label: "没有用过", bottles: ["B26", "B105"] },
+    { id: "stopped", label: "用过，现在没在用", bottles: ["B26", "B105"], askMonths: true, consultantUpToMonths: 3 },
+    { id: "regular", label: "一直在用", bottles: [] }
+  ],
+  missingText: "这一瓶的解读，咨商师会亲自跟你说。"
+};
+const READINGS = {};
+const COLOURS = {"B0":["#2a32a2","#040206"],"B1":["#1364b2","#030105"],"B2":["#145eae","#194eaa"],"B3":["#1566b0","#148d55"],"B4":["#efd91d","#eca629"],"B5":["#f0d028","#e0111f"],"B6":["#d92837","#d52026"],"B7":["#d7d823","#1a8645"],"B8":["#efe01d","#2e6ba7"],"B9":["#19b4e3","#108849"],"B10":["#16aa57","#27b256"],"B11":[null,"#e9adc6"],"B12":[null,"#1276b8"],"B13":[null,"#0f8445"],"B14":[null,"#e8a52e"],"B15":[null,"#5741a7"],"B16":["#7a4fb2","#5842a9"],"B17":["#0b7e42","#44349f"],"B18":["#f1dd2c","#5b3ea3"],"B19":["#e71a27","#6c2698"],"B20":["#1666ba","#f5a8cf"],"B21":["#10753f","#d9bada"],"B22":["#eee72c","#f7bcd2"],"B23":["#fac3c1","#fac4dd"],"B24":["#69449d","#38b1d2"],"B25":["#642f76","#d71c83"],"B26":["#ef8a2e","#eb632a"],"B27":["#e62527","#106f3a"],"B28":["#278243","#e72528"],"B29":["#e73428","#2f59a9"],"B30":["#1576b1","#c72227"],"B31":["#0e8857","#ebb528"],"B32":["#2935a2","#e8aa33"],"B33":["#2b36a2","#16aee3"],"B34":["#fbcfe3","#18b0e0"],"B35":["#fac2d4","#6844ad"],"B36":["#7849ad","#f9bcde"],"B37":["#754ba9","#1761b6"],"B38":["#7047a8","#147a49"],"B39":["#6e3fa6","#d5a944"],"B40":["#e02631","#ecb12d"],"B41":["#f0c224","#f2bc29"],"B42":["#efde29","#f0dc22"],"B43":["#18c2ef","#29a6d5"],"B44":["#a386c3","#8cc7ef"],"B45":["#66cbef","#e41771"],"B46":["#297a40","#e12080"],"B47":["#2734a0","#f0e638"],"B48":["#7151ab",null],"B49":["#1ebded","#5d55b5"],"B50":["#b9d6f0","#b8d8f3"],"B51":["#fdfce0","#fcfac9"],"B52":["#fdf2f3","#fce7eb"],"B53":["#6dcd67","#71ce65"],"B54":[null,null],"B55":[null,"#e71422"],"B56":["#ac95d1","#a289cb"],"B57":["#fce9f0","#bbe1fa"],"B58":["#bfe3f7","#efdae9"],"B59":["#fdfcda",null],"B60":["#2b70a7",null],"B61":["#fbdae3","#faf8b8"],"B62":["#7bd0ec","#5fd2e7"],"B63":["#208b49","#8ed981"],"B64":["#2f9149","#fbfcea"],"B65":["#8c42a5","#e21520"],"B66":["#d7c5e3","#f0afba"],"B67":["#e71e7f","#d32179"],"B68":["#2b4eb4","#5d47ab"],"B69":["#e92280",null],"B70":["#f0dd18",null],"B71":["#fbdae1",null],"B72":["#1061b1","#e95d2e"],"B73":["#efc320",null],"B74":["#fcfcdb","#d2ee9f"],"B75":["#db2467","#2fbce7"],"B76":["#f9dddf","#efba28"],"B77":[null,"#df1287"],"B78":["#6846a9","#091720"],"B79":["#d9872f","#7952af"],"B80":["#e9262a","#f5c1d0"],"B81":["#dfd5ca","#f8ced3"],"B82":["#128352","#d3733e"],"B83":["#41c7f0","#eab72a"],"B84":["#f3ced9","#e51622"],"B85":["#46bce9",null],"B86":[null,"#36c5ee"],"B87":["#f8ad90","#f7ac9a"],"B88":["#0d793f","#1a61c1"],"B89":["#e81724","#080304"],"B90":["#eebc21","#070205"],"B91":["#559837","#538f37"],"B92":["#f6ba89","#507f33"],"B93":["#f5bd8f","#2bc5ee"],"B94":[null,"#fefce3"],"B95":["#e11e67","#ed9a2d"],"B96":["#2631a5","#2733a4"],"B97":["#d8a334","#272f9f"],"B98":["#d6c2e8","#e7a09f"],"B99":["#efea22","#e2c5d6"],"B100":[null,"#080407"],"B101":["#b3e5fb","#d1dfa5"],"B102":["#375c2e","#040206"],"B103":["#aac8f2","#040208"],"B104":["#fdd5de","#e61288"],"B105":["#ea2a21","#ee1823"],"B106":["#eeeb25","#b4a0d8"],"B107":["#15a2d5","#020206"],"B108":["#bbebfa","#d9ef65"],"B109":["#ea1d64","#f1ee49"],"B110":["#f9d5d9","#080404"],"B111":["#1e3ba7","#e9ee68"],"B112":["#17b7e9","#232fa1"],"B113":["#0f934b","#69a539"],"B114":["#ec442e","#070203"],"B115":["#ec8a33","#d5172f"],"B116":["#101dcd","#d41196"],"B117":["#74cae9","#d9212c"],"B118":["#f3bdb1","#cbbbe5"],"B119":["#f73108","#27012a"],"B120":[null,"#f2470d"],"B121":["#e8eb12","#e65a12"],"B122":["#e54466","#dde00e"],"B123":["#f1e541","#080699"]};
+const COUNT = 124, STEPS = 7;
+
+const CHANNEL = (location.hash || "").slice(1) === "wa" ? "wa" : "ig";
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const $ = id => document.getElementById(id);
+const S = { step: 0, gender: "", contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "",
+  sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
+function sprite(el, id) {
+  const i = +id.slice(1);
+  el.style.backgroundPosition = (i % 18 / 17 * 100) + "% " + (Math.floor(i / 18) / 6 * 100) + "%";
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function go(n) {
+  S.step = n;
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === "s" + n));
+  $("stepno").textContent = "第 " + n + " / " + STEPS + " 步";
+  $("bar").querySelectorAll("li").forEach((li, i) => { li.classList.toggle("done", i < n); li.classList.toggle("now", i === n - 1); });
+  $("back").hidden = n === 1;
+  window.scrollTo(0, 0);
+}
+
+
+function contrast(pair) {
+  if (!pair.every(Boolean)) return 0;
+  const [a, b] = pair.map(hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+const HERO_CHOICE = [].filter(id => COLOURS[id]);
+const HERO_BOTTLES = HERO_CHOICE.length ? HERO_CHOICE.slice(0, 6) : Object.keys(COLOURS).filter(id => contrast(COLOURS[id]) > 140).sort(() => Math.random() - 0.5).slice(0, 6);
+const STILL_SPOTS = [[50, 80, 1, 1], [82, 70, .84, .95], [71, 54, .68, .82], [29, 54, .68, .82], [18, 70, .84, .95], [50, 48, .6, .74]];
+const Stage = { api: null, pending: null };
+function liquid(hex) { return hex || "rgba(255,255,255,.55)"; }
+HERO_BOTTLES.forEach((id, i) => {
+  const [x, y, s, o] = STILL_SPOTS[i], b = el("div", "cb");
+  b.style.cssText = "left:" + x + "%;top:" + y + "%;--s:" + s + ";--o:" + o + ";z-index:" + Math.round(s * 10) + ";--t:" + liquid(COLOURS[id][0]) + ";--b:" + liquid(COLOURS[id][1]);
+  b.append(el("b"));
+  $("still").appendChild(b);
+});
+$("still").style.setProperty("--glow", COLOURS[HERO_BOTTLES[0]][0] || COLOURS[HERO_BOTTLES[0]][1]);
+function showStage(container, mode, ids, backdrop) {
+  if (!Stage.api) return;
+  Stage.api.show(container, mode, ids.map(id => COLOURS[id]), backdrop).then(() => container.classList.add("live"), () => {
+    Stage.api.hide();
+    Stage.api = null;
+  });
+}
+window.onAuraStage = api => {
+  Stage.api = api;
+  if (api && S.step === 0) showStage($("hero-stage"), "carousel", HERO_BOTTLES, "#f3f1f7");
+};
+if (!CALM) {
+  const module = document.createElement("script");
+  module.type = "module";
+  module.src = "stage.js";
+  document.head.appendChild(module);
+}
+$("start").addEventListener("click", () => {
+  new Image().src = "sprite.jpg";
+  const enter = () => {
+    document.body.dataset.view = "flow";
+    if (Stage.api) Stage.api.hide();
+    go(1);
+  };
+  if (CALM) return enter();
+  $("hero").classList.add("leaving");
+  setTimeout(enter, 300);
+});
+
+
+function formatPhone(raw) {
+  if (raw.trim().startsWith("+")) return "+" + raw.replace(/[^\d ]/g, "").replace(/^ +/, "");
+  const d = raw.replace(/\D/g, "").slice(0, 11);
+  if (d.length <= 3) return d;
+  const head = d.slice(0, 3), rest = d.slice(3), split = head === "011" || rest.length === 8 ? 4 : 3;
+  return head + "-" + (rest.length <= split ? rest : rest.slice(0, split) + " " + rest.slice(split));
+}
+function phoneProblem() {
+  const value = $("f-phone").value.trim(), digits = value.replace(/\D/g, "");
+  if (!digits) return "电话号码还没填。";
+  if (value.startsWith("+")) return digits.length >= 10 && digits.length <= 15 ? "" : "国际号码请连国码一起填完整，例如 +60 12 345 6789。";
+  if (!digits.startsWith("0")) return "电话号码请从 0 开头填，例如 012-345 6789。";
+  return digits.length >= 10 && digits.length <= 11 ? "" : "电话号码还不完整，手机号是 10 或 11 位，例如 012-345 6789。";
+}
+function birthday() {
+  const y = $("f-year").value, m = $("f-month").value, d = $("f-day").value;
+  return y && m && d ? y + "-" + m.padStart(2, "0") + "-" + d.padStart(2, "0") : "";
+}
+function contactProblems() {
+  const problems = [];
+  if (!$("f-name").value.trim()) problems.push(["f-name", "名字还没填。"]);
+  const phone = phoneProblem();
+  if (phone) problems.push(["f-phone", phone]);
+  if (!birthday()) problems.push(["f-year", "生日请选好年、月、日。"]);
+  if (!S.gender) problems.push(["f-gender", "性别还没选。"]);
+  return problems;
+}
+function markMissing(problems) {
+  document.querySelectorAll("#s1 .field").forEach(f => f.classList.remove("missing"));
+  problems.forEach(([id]) => $(id).closest(".field").classList.add("missing"));
+}
+$("f-phone").addEventListener("input", e => { e.target.value = formatPhone(e.target.value); });
+const thisYear = new Date().getFullYear();
+for (let y = thisYear; y >= 1920; y--) $("f-year").appendChild(new Option(y + " 年", String(y)));
+for (let m = 1; m <= 12; m++) $("f-month").appendChild(new Option(m + " 月", String(m)));
+function refreshDays() {
+  const y = +$("f-year").value || 2000, m = +$("f-month").value || 1, kept = $("f-day").value;
+  const days = new Date(y, m, 0).getDate();
+  $("f-day").length = 1;
+  for (let d = 1; d <= days; d++) $("f-day").appendChild(new Option(d + " 日", String(d)));
+  $("f-day").value = +kept <= days ? kept : "";
+}
+refreshDays();
+["f-year", "f-month", "f-day"].forEach(id => $(id).addEventListener("change", () => {
+  if (id !== "f-day") refreshDays();
+  $(id).classList.toggle("empty", !$(id).value);
+}));
+["f-year", "f-month", "f-day"].forEach(id => $(id).classList.add("empty"));
+["女", "男", "其他"].forEach(value => {
+  const b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.append(el("b", "", value));
+  b.addEventListener("click", () => {
+    S.gender = value;
+    $("f-gender").querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
+  });
+  $("f-gender").appendChild(b);
+});
+$("f-next").addEventListener("click", () => {
+  const problems = contactProblems();
+  markMissing(problems);
+  if (problems.length) {
+    showNotice(false, "还差一点点", problems.map(p => p[1]).join("\n"));
+    return;
+  }
+  S.contactGiven = true;
+  go(2);
+  save("started");
+});
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(+b.dataset.go)));
+$("back").addEventListener("click", () => go(S.step - 1));
+
+
+CONFIG.problems.forEach(p => {
+  const b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+  b.append(el("b", "", p.title), el("small", "", p.sub));
+  b.addEventListener("click", () => {
+    S.problem = p;
+    $("problems").querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
+    $("p-next").disabled = false;
+  });
+  $("problems").appendChild(b);
+});
+$("p-next").addEventListener("click", () => go(4));
+
+
+function pick(id) {
+  S.bottle = id;
+  $("grid").querySelectorAll(".cell").forEach(o => o.setAttribute("aria-pressed", o.dataset.id === id));
+  const box = $("pick"); box.textContent = "";
+  const im = el("i", "bottle"); sprite(im, id);
+  const txt = el("div", "txt"); txt.append(el("strong", "", id), el("div", "hint", "点错了？按箭头换旁边那一瓶"));
+  const nudge = el("div", "nudge"), i = +id.slice(1);
+  const prev = el("button", "", "‹"), next = el("button", "", "›");
+  prev.type = next.type = "button"; prev.setAttribute("aria-label", "上一个瓶子"); next.setAttribute("aria-label", "下一个瓶子");
+  prev.disabled = i === 0; next.disabled = i === COUNT - 1;
+  prev.addEventListener("click", () => pick("B" + (i - 1))); next.addEventListener("click", () => pick("B" + (i + 1)));
+  nudge.append(prev, next); box.append(im, txt, nudge);
+  $("b-next").disabled = false;
+  loadReading(id);
+  if (document.activeElement !== $("b-num")) $("b-num").value = i;
+}
+function loadReading(id) {
+  if (!(id in READINGS)) {
+    READINGS[id] = !CONFIG.saveUrl ? Promise.resolve("") :
+      fetch(CONFIG.saveUrl + "?bottle=" + encodeURIComponent(id)).then(r => r.json()).then(j => j.text || "").catch(() => { delete READINGS[id]; return null; });
+  }
+  return READINGS[id];
+}
+function clearPick() {
+  S.bottle = null;
+  $("grid").querySelectorAll(".cell").forEach(o => o.setAttribute("aria-pressed", "false"));
+  $("pick").replaceChildren(el("div", "txt"));
+  $("pick").firstChild.append(el("span", "hint", "点一下你第一眼看到的那一瓶。"));
+  $("b-next").disabled = true;
+}
+function snowflakeSprite() {
+  const size = 32, c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d"), glow = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  glow.addColorStop(0, "rgba(255,255,255,1)");
+  glow.addColorStop(0.45, "rgba(250,246,255,.85)");
+  glow.addColorStop(1, "rgba(246,241,251,0)");
+  g.fillStyle = glow;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+function revealBottles() {
+  const veil = $("veil");
+  if (veil.disabled) return;
+  veil.disabled = true;
+  const w = veil.clientWidth, h = veil.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
+  const snow = document.createElement("canvas");
+  snow.className = "snow";
+  snow.width = Math.ceil(w * ratio);
+  snow.height = Math.ceil(h * ratio);
+  veil.parentNode.appendChild(snow);
+  const ctx = snow.getContext("2d"), flake = snowflakeSprite();
+  ctx.scale(ratio, ratio);
+  const flakes = Array.from({ length: Math.round(w * h / 520) }, () => ({
+    x: Math.random() * w, y: Math.random() * h, size: 6 + Math.random() * 12,
+    delay: Math.random() * 1500, fall: 1500 + Math.random() * 900, drop: 70 + Math.random() * 110,
+    drift: (Math.random() - 0.5) * 30, sway: Math.random() * Math.PI * 2
+  }));
+  const text = veil.firstElementChild, started = performance.now(), fadeTime = 2000, total = 1500 + 2400;
+  $("s4").classList.add("revealed");
+  const frame = now => {
+    const elapsed = now - started, fade = Math.min(1, elapsed / fadeTime);
+    text.style.opacity = String(Math.max(0, 1 - elapsed / 500));
+    veil.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      const t = (elapsed - f.delay) / f.fall;
+      if (t <= 0 || t >= 1) continue;
+      ctx.globalAlpha = Math.sin(Math.PI * Math.min(1, t * 1.4)) * (1 - t);
+      ctx.drawImage(flake, f.x + f.drift * t + Math.sin(f.sway + t * 4) * 6 - f.size / 2, f.y + f.drop * t * t - f.size / 2, f.size, f.size);
+    }
+    if (elapsed < total) requestAnimationFrame(frame);
+    else { snow.remove(); veil.hidden = true; }
+  };
+  requestAnimationFrame(frame);
+}
+$("veil").addEventListener("click", revealBottles);
+$("b-num").addEventListener("input", e => {
+  const v = e.target.value.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
+  e.target.value = v;
+  if (v !== "" && +v < COUNT) pick("B" + +v); else clearPick();
+});
+for (let i = 0; i < COUNT; i++) {
+  const id = "B" + i, c = el("button", "cell");
+  c.type = "button"; c.dataset.id = id; c.setAttribute("aria-pressed", "false"); c.setAttribute("aria-label", id);
+  if (i === 108) c.style.gridColumnStart = 2;
+  const im = el("i", "bottle"); sprite(im, id);
+  c.append(im, el("span", "", id));
+  c.addEventListener("click", () => pick(id));
+  $("grid").appendChild(c);
+}
+$("b-next").addEventListener("click", () => {
+  $("r-id").textContent = S.bottle;
+  sprite($("r-img"), S.bottle);
+  const [top, bottom] = COLOURS[S.bottle] || [];
+  $("r-stage").style.setProperty("--c2", top || bottom || "#e9e3f3");
+  $("r-stage").classList.remove("live");
+  const ul = $("r-text"), bottle = S.bottle;
+  ul.replaceChildren(el("li", "loading", "正在读取这一瓶……"));
+  loadReading(bottle).then(text => {
+    if (S.bottle !== bottle) return;
+    const shown = text === null ? "网络有点慢，读不到这一瓶的解读。请按上一步，再按一次「看解读」。" : text || CONFIG.missingText;
+    ul.replaceChildren(...(shown.match(/[^。]+。?/g) || [shown]).map(s => s.trim()).filter(Boolean).map(s => el("li", "", s)));
+  });
+  go(5);
+  showStage($("r-stage"), "single", [S.bottle], "#ffffff");
+});
+
+
+function usageText() { return S.usage.askMonths && S.months ? "用过，约 " + S.months + " 个月没用" : S.usage.label; }
+function recommendedBottles() {
+  const u = S.usage;
+  return u.askMonths && +S.months <= u.consultantUpToMonths ? [] : u.bottles;
+}
+function suggestion() { const b = recommendedBottles(); return b.length ? b.join(" + ") : "请咨商师帮我配"; }
+function toResult() {
+  const bottles = recommendedBottles(), box = $("rec-img"); box.textContent = "";
+  bottles.forEach(id => { const i = el("i", "bottle"); sprite(i, id); box.appendChild(i); });
+  if (bottles.length) {
+    $("rec-title").textContent = bottles.join(" + ");
+    $("rec-sub").textContent = "可以先从这两瓶开始，用法咨商师会教你。";
+  } else {
+    $("rec-title").textContent = "咨商师帮你配";
+    $("rec-sub").textContent = S.usage.askMonths
+      ? "你停用还不久，下一瓶用哪个比较适合，咨商师会看你的情况帮你选。"
+      : "你一直有在用，下一瓶用哪个比较适合，咨商师会看你的情况帮你选。";
+  }
+  S.completed = true;
+  renderMsg(); go(7); save("completed");
+}
+CONFIG.usage.forEach(u => {
+  const b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.append(el("b", "", u.label));
+  b.addEventListener("click", () => {
+    S.usage = u;
+    $("usage").querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
+    $("months").classList.toggle("on", !!u.askMonths);
+    if (u.askMonths) $("m-val").focus(); else toResult();
+  });
+  $("usage").appendChild(b);
+});
+function setMonths(v) {
+  v = String(v).replace(/[^\d]/g, "").replace(/^0+/, "").slice(0, 3);
+  $("m-val").value = v; S.months = v; $("m-next").disabled = !v;
+}
+$("m-val").addEventListener("input", e => setMonths(e.target.value));
+$("m-dec").addEventListener("click", () => setMonths(Math.max(1, (+S.months || 4) - 1)));
+$("m-inc").addEventListener("click", () => setMonths((+S.months || 3) + 1));
+$("m-next").addEventListener("click", toResult);
+
+
+function rows() {
+  const r = [["名字", $("f-name").value.trim()]];
+  r.push(["想改善", S.problem.title], ["选的瓶子", S.bottle], ["平衡油", usageText()], ["建议", suggestion()], ["电话", $("f-phone").value.trim()]);
+  return r;
+}
+function message() { return "你好，我做完 Aura-soma 测能量了：\n" + rows().map(r => r[0] + "：" + r[1]).join("\n"); }
+function renderMsg() {
+  const m = message(); $("msg").value = m; $("msg").rows = m.split("\n").length;
+  $("wa").href = CONFIG.whatsappNumber || !CONFIG.whatsappLink ? "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(m) : CONFIG.whatsappLink;
+}
+function save(event) {
+  if (!CONFIG.saveUrl || !S.contactGiven) return;
+  const done = S.completed;
+  const record = { sessionId: S.sid, name: $("f-name").value.trim(), phone: $("f-phone").value.trim(), birthday: birthday(), gender: S.gender,
+    problem: done ? S.problem.title : "", bottle: done ? S.bottle : "", usage: done ? S.usage.label : "", months: done && S.usage.askMonths ? S.months : "",
+    suggestion: done ? suggestion() : "", entry: CHANNEL, sentVia: S.sentVia };
+  const body = JSON.stringify(record);
+  if (body === S.lastSaved) return;
+  S.lastSaved = body;
+  try { fetch(CONFIG.saveUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ event, ...record }), keepalive: true }).catch(() => {}); } catch (e) {}
+}
+const igBtn = el("button", "btn", "复制结果，回 Instagram 发给我们"); igBtn.type = "button"; igBtn.id = "ig";
+const waBtn = el("a", "btn wa", "用 WhatsApp 发给我们"); waBtn.id = "wa"; waBtn.href = "https://wa.me/"; waBtn.target = "_blank"; waBtn.rel = "noopener";
+if (CHANNEL === "wa") { igBtn.className = "btn alt"; $("cta").append(waBtn, igBtn); }
+else { waBtn.className = "btn alt"; $("cta").append(igBtn, waBtn); }
+function showNotice(ok, title, text, action) {
+  $("notice-icon").textContent = ok ? "✓" : "!";
+  $("notice-title").textContent = title;
+  $("notice-text").textContent = text;
+  const link = $("notice-action");
+  link.hidden = !action;
+  $("notice-close").className = action ? "btn alt" : "btn";
+  if (action) { link.textContent = action.label; link.href = action.href; }
+  $("notice").hidden = false;
+  (action ? link : $("notice-close")).focus();
+}
+$("notice-close").addEventListener("click", () => { $("notice").hidden = true; });
+$("notice").addEventListener("click", e => { if (e.target === $("notice")) $("notice").hidden = true; });
+document.addEventListener("pointerdown", e => {
+  const button = e.target.closest(".btn");
+  if (!button || button.disabled) return;
+  const box = button.getBoundingClientRect(), size = Math.max(box.width, box.height) * 2.2;
+  const ripple = el("span", "ripple");
+  ripple.style.cssText = "width:" + size + "px;height:" + size + "px;left:" + (e.clientX - box.left - size / 2) + "px;top:" + (e.clientY - box.top - size / 2) + "px";
+  button.appendChild(ripple);
+  ripple.addEventListener("animationend", () => ripple.remove());
+  navigator.vibrate?.(10);
+});
+igBtn.addEventListener("click", () => {
+  S.sentVia = "instagram"; save("sent");
+  const dm = CONFIG.instagram ? { label: "打开 Instagram 私信", href: "https://ig.me/m/" + CONFIG.instagram } : null;
+  const done = () => showNotice(true, "结果复制好了", dm ? "按下面的按钮打开私信，在输入框长按贴上，发送就可以。" : "回到 Instagram 私信，在输入框长按贴上，发送就可以。", dm);
+  const manual = () => { const t = $("msg"); t.focus(); t.select(); showNotice(false, "没能自动复制", "请长按上面的结果文字手动复制，再到 Instagram 私信贴上发送。", dm); };
+  try { navigator.clipboard.writeText(message()).then(done, manual); } catch (e) { manual(); }
+});
+waBtn.addEventListener("click", () => {
+  S.sentVia = "whatsapp"; save("sent");
+  if (CONFIG.whatsappNumber || !CONFIG.whatsappLink) return;
+  const ok = () => showNotice(true, "结果复制好了", "WhatsApp 打开后，在输入框长按贴上，发送就可以。");
+  const manual = () => showNotice(false, "没能自动复制", "WhatsApp 打开后，请把上面的结果复制过去发送。");
+  try { navigator.clipboard.writeText(message()).then(ok, manual); } catch (e) { manual(); }
+});
+window.addEventListener("pagehide", () => save("left"));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save("left"); });
+</script>
+</body>
+</html>

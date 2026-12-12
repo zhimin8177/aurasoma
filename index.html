@@ -49,7 +49,7 @@ button,.btn{-webkit-user-select:none;user-select:none}
 .notice-card p{white-space:pre-line;margin:0 0 18px;font-size:15px;line-height:1.7;color:var(--muted)}
 @keyframes notice-in{from{opacity:0}}
 @keyframes notice-pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
-.bottle{display:block;aspect-ratio:48/78;background:#fff url(sprite.jpg) no-repeat;background-size:1800% 700%}
+.bottle{display:block;aspect-ratio:48/78;background:#fff url(sprite.jpg?v=800e9d6e3e) no-repeat;background-size:1800% 700%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -398,11 +398,11 @@ window.onAuraStage = api => {
 if (!CALM) {
   const module = document.createElement("script");
   module.type = "module";
-  module.src = "stage.js";
+  module.src = "stage.js?v=12444e6814";
   document.head.appendChild(module);
 }
 $("start").addEventListener("click", () => {
-  new Image().src = "sprite.jpg";
+  new Image().src = "sprite.jpg?v=800e9d6e3e";
   const enter = () => {
     document.body.dataset.view = "flow";
     if (Stage.api) Stage.api.hide();

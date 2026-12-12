@@ -4343,6 +4343,7 @@ const vec3 CAVITY_HIGH = vec3(HALF.x - WALL, CEILING, HALF.y - WALL);
 const vec2 TETRA = vec2(1.0, -1.0) * 0.0015;
 const vec3 KEY_LIGHT = vec3(0.32, 0.88, 0.36);
 vec3 keyLight;
+const vec3 GOLD = vec3(1.0, 0.78, 0.36);
 
 vec3 outerNormal(vec3 p) {
   return normalize(TETRA.xyy * outerDistance(p + TETRA.xyy) + TETRA.yyx * outerDistance(p + TETRA.yyx)
@@ -4466,14 +4467,13 @@ vec3 wander(vec3 seed, float t) {
   float f = smoothstep(0.0, 1.0, t - step);
   return mix(hash3(seed + step * 1.37), hash3(seed + (step + 1.0) * 1.37), f);
 }
-vec3 shimmer(vec3 p, vec3 view, int medium) {
-  vec3 tint = medium == 1 ? uTintTop : uTintBottom;
+vec3 shimmer(vec3 p, vec3 view) {
   vec3 halfway = normalize(view + keyLight);
   float t = uTime + uSeed;
   float stir = 1.0 + 4.0 * uLayer.w;
   float glints = 0.0;
   for (int i = 0; i < 2; i++) {
-    float size = i == 0 ? 0.009 : 0.015;
+    float size = i == 0 ? 0.013 : 0.021;
     vec3 u = p / size + float(i) * 17.0;
     vec3 cell = floor(u);
     vec3 h = hash3(cell + uSeed);
@@ -4486,7 +4486,7 @@ vec3 shimmer(vec3 p, vec3 view, int medium) {
     face *= face;
     glints += spot * face * face;
   }
-  return glints * 3.6 * mix(vec3(1.0, 0.96, 0.9), tint + 0.4, 0.45);
+  return glints * 5.0 * GOLD + GOLD * 0.03;
 }
 
 void main() {
@@ -4568,7 +4568,7 @@ void main() {
           fog = ahead;
         }
         float pearl = medium == 1 ? uPearl.x : (medium == 2 ? uPearl.y : 0.0);
-        if (pearl > 0.0) colour += through * pearl * shimmer(p + d * to, -d, medium) * min(span * 18.0 + 0.25, 1.0);
+        if (pearl > 0.0) colour += through * pearl * shimmer(p + d * to, -d) * min(span * 18.0 + 0.25, 1.0);
         through *= exp(-sigma * span);
         from = to;
         level = next;

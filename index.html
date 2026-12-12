@@ -42,7 +42,7 @@ button,.btn{-webkit-user-select:none;user-select:none}
 .btn.alt .ripple{background:rgba(123,79,176,.18)}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 .notice{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(30,22,44,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:notice-in .22s var(--ease-out)}
-.notice[hidden]{display:none}
+.notice[hidden],.btn[hidden]{display:none}
 .notice-card{width:100%;max-width:320px;background:var(--surface);border-radius:22px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px -24px rgba(40,20,60,.55);animation:notice-pop .32s var(--ease-out)}
 .notice-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--lilac);color:var(--plum);font-size:26px;font-weight:700}
 .notice-card h3{margin:0 0 8px;font-family:var(--display);font-size:20px}
@@ -328,7 +328,7 @@ const CONFIG = {
   instagram: "lovenlight_malaysia",
   whatsappNumber: "60175684899",
   whatsappLink: "https://wa.link/yb1aip",
-  saveUrl: "https://script.google.com/macros/s/AKfycbxjh2T2pyP31XCCQtTw6l3-eJJ4wXsTtpLdHfBOn1rqXLdPZPq9Go9CT3WbCv-ZQJ1Amg/exec",
+  saveUrl: "http://127.0.0.1:62615/save",
   problems: [
     { id: "relationship", title: "与伴侣的关系", sub: "想要男朋友/老公在乎自己" },
     { id: "career", title: "事业财运问题", sub: "想增加生意量/财运顺顺利利" },

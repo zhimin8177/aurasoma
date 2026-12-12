@@ -599,7 +599,7 @@ $("b-next").addEventListener("click", () => {
   loadReading(bottle).then(text => {
     if (S.bottle !== bottle) return;
     const shown = text === null ? "网络有点慢，读不到这一瓶的解读。请按上一步，再按一次「看解读」。" : text || CONFIG.missingText;
-    ul.replaceChildren(...(shown.match(/[^。]+。?/g) || [shown]).map(s => s.trim()).filter(Boolean).map(s => el("li", "", s)));
+    ul.replaceChildren(...(shown.match(/[^。\n]+。?/g) || [shown]).map(s => s.trim()).filter(Boolean).map(s => el("li", "", s)));
   });
   go(5);
   showStage($("r-stage"), "single", [S.bottle], "#ffffff");

@@ -131,16 +131,8 @@ h2{font-size:24px;letter-spacing:.01em}
   .field input{width:100%;min-height:52px;background:#fbfafd;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink);transition:border-color .2s,box-shadow .2s,background-color .2s;-webkit-appearance:none;appearance:none}
   .field input::placeholder{color:#a9a3b8}
   .field input:focus{outline:0;border-color:var(--plum);background:#fff;box-shadow:0 0 0 4px var(--ring)}
-  .birthday{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
-  .birthday select{width:100%;min-height:52px;background:#fbfafd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7290' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid var(--line);border-radius:14px;padding:12px 28px 12px 14px;font:inherit;font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
-  .birthday select:invalid,.birthday select.empty{color:#a9a3b8}
-  .birthday select:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 4px var(--ring)}
-  .field.missing input,.field.missing select,.field.missing .opt{border-color:#d9534f}
-  .field.missing > span,.field.missing{color:#c0392b}
-  .gender{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .gender .opt{text-align:center;padding:12px}
-  .gender .opt::after{display:none}
-  .gender .opt b{font-size:17px}
+  .field.missing input{border-color:#d9534f}
+  .field.missing{color:#c0392b}
   #s1 .card{gap:18px}
   </style>
   <section class="screen on" id="s1">
@@ -148,8 +140,6 @@ h2{font-size:24px;letter-spacing:.01em}
     <div class="card stack">
       <label class="field" for="f-name">名字<input id="f-name" type="text" autocomplete="name" maxlength="30"></label>
       <label class="field" for="f-phone">电话号码<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="例如 012-345 6789"></label>
-      <div class="field"><span>生日</span><div class="birthday"><select id="f-year" aria-label="出生年份"><option value="">年</option></select><select id="f-month" aria-label="出生月份"><option value="">月</option></select><select id="f-day" aria-label="出生日期"><option value="">日</option></select></div></div>
-      <div class="field"><span>性别</span><div class="gender" id="f-gender"></div></div>
     </div>
     <button class="btn" type="button" id="f-next">下一步</button>
   </section>
@@ -331,8 +321,8 @@ h2{font-size:24px;letter-spacing:.01em}
 
 const CONFIG = {
   instagram: "lovenlight_malaysia",
-  whatsappNumber: "60175684899",
-  whatsappLink: "https://wa.link/yb1aip",
+  whatsappNumber: "",
+  whatsappLink: "https://wa.me/message/KSGQLEOZCVTJD1",
   saveUrl: "https://script.google.com/macros/s/AKfycbxjh2T2pyP31XCCQtTw6l3-eJJ4wXsTtpLdHfBOn1rqXLdPZPq9Go9CT3WbCv-ZQJ1Amg/exec",
   problems: [
     { id: "relationship", title: "与伴侣的关系", sub: "想要男朋友/老公在乎自己" },
@@ -356,7 +346,7 @@ const CHANNEL = (location.hash || "").slice(1) === "wa" ? "wa" : "ig";
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const $ = id => document.getElementById(id);
-const S = { step: 0, gender: "", contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "",
+const S = { step: 0, contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "",
   sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
 function sprite(el, id) {
   const i = +id.slice(1);
@@ -434,17 +424,11 @@ function phoneProblem() {
   if (!digits.startsWith("0")) return "电话号码请从 0 开头填，例如 012-345 6789。";
   return digits.length >= 10 && digits.length <= 11 ? "" : "电话号码还不完整，手机号是 10 或 11 位，例如 012-345 6789。";
 }
-function birthday() {
-  const y = $("f-year").value, m = $("f-month").value, d = $("f-day").value;
-  return y && m && d ? y + "-" + m.padStart(2, "0") + "-" + d.padStart(2, "0") : "";
-}
 function contactProblems() {
   const problems = [];
   if (!$("f-name").value.trim()) problems.push(["f-name", "名字还没填。"]);
   const phone = phoneProblem();
   if (phone) problems.push(["f-phone", phone]);
-  if (!birthday()) problems.push(["f-year", "生日请选好年、月、日。"]);
-  if (!S.gender) problems.push(["f-gender", "性别还没选。"]);
   return problems;
 }
 function markMissing(problems) {
@@ -452,30 +436,6 @@ function markMissing(problems) {
   problems.forEach(([id]) => $(id).closest(".field").classList.add("missing"));
 }
 $("f-phone").addEventListener("input", e => { e.target.value = formatPhone(e.target.value); });
-const thisYear = new Date().getFullYear();
-for (let y = thisYear; y >= 1920; y--) $("f-year").appendChild(new Option(y + " 年", String(y)));
-for (let m = 1; m <= 12; m++) $("f-month").appendChild(new Option(m + " 月", String(m)));
-function refreshDays() {
-  const y = +$("f-year").value || 2000, m = +$("f-month").value || 1, kept = $("f-day").value;
-  const days = new Date(y, m, 0).getDate();
-  $("f-day").length = 1;
-  for (let d = 1; d <= days; d++) $("f-day").appendChild(new Option(d + " 日", String(d)));
-  $("f-day").value = +kept <= days ? kept : "";
-}
-refreshDays();
-["f-year", "f-month", "f-day"].forEach(id => $(id).addEventListener("change", () => {
-  if (id !== "f-day") refreshDays();
-  $(id).classList.toggle("empty", !$(id).value);
-}));
-["f-year", "f-month", "f-day"].forEach(id => $(id).classList.add("empty"));
-["女", "男", "其他"].forEach(value => {
-  const b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.append(el("b", "", value));
-  b.addEventListener("click", () => {
-    S.gender = value;
-    $("f-gender").querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
-  });
-  $("f-gender").appendChild(b);
-});
 $("f-next").addEventListener("click", () => {
   const problems = contactProblems();
   markMissing(problems);
@@ -683,7 +643,7 @@ function renderMsg() {
 function save(event) {
   if (!CONFIG.saveUrl || !S.contactGiven) return;
   const done = S.completed;
-  const record = { sessionId: S.sid, name: $("f-name").value.trim(), phone: $("f-phone").value.trim(), birthday: birthday(), gender: S.gender,
+  const record = { sessionId: S.sid, name: $("f-name").value.trim(), phone: $("f-phone").value.trim(),
     problem: done ? S.problem.title : "", bottle: done ? S.bottle : "", usage: done ? S.usage.label : "", months: done && S.usage.askMonths ? S.months : "",
     suggestion: done ? suggestion() : "", entry: CHANNEL, sentVia: S.sentVia };
   const body = JSON.stringify(record);

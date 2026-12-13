@@ -98,7 +98,7 @@ button,.btn{-webkit-user-select:none;user-select:none}
 .back{justify-self:start;background:none;border:0;padding:6px 8px 6px 0;color:var(--muted);font-size:14px;cursor:pointer;transition:color .2s}
 .back:active{color:var(--ink)}
 .back[hidden]{visibility:hidden;display:block}
-.bar{list-style:none;margin:-8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bar{list-style:none;margin:-8px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
 .bar li{height:3px;border-radius:2px;background:var(--line);transition:background-color .35s var(--ease-out),box-shadow .35s}
 .bar li.done{background:var(--c)}
 .bar li.now{box-shadow:0 0 8px var(--c)}
@@ -122,9 +122,9 @@ h2{font-size:24px;letter-spacing:.01em}
   <div class="top">
     <button class="back" id="back" type="button" hidden>‹ 上一步</button>
     <span class="brand">LOVE &amp; LIGHT</span>
-    <span class="step" id="stepno">第 1 / 7 步</span>
+    <span class="step" id="stepno">第 1 / 9 步</span>
   </div>
-  <ol class="bar" id="bar" aria-hidden="true"><li style="--c:#e0473c"></li><li style="--c:#f08a2c"></li><li style="--c:#e9b824"></li><li style="--c:#3fa66b"></li><li style="--c:#2f86c8"></li><li style="--c:#4b4fb0"></li><li style="--c:#8a4fb4"></li></ol>
+  <ol class="bar" id="bar" aria-hidden="true"><li style="--c:#e0473c"></li><li style="--c:#f08a2c"></li><li style="--c:#e9b824"></li><li style="--c:#3fa66b"></li><li style="--c:#2bb3c8"></li><li style="--c:#2f86c8"></li><li style="--c:#4b4fb0"></li><li style="--c:#8a4fb4"></li><li style="--c:#d6408f"></li></ol>
 
   <style>
   .field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em}
@@ -284,7 +284,7 @@ h2{font-size:24px;letter-spacing:.01em}
     <div class="months" id="months">
       <label for="m-val">停了大概多久？</label>
       <div class="mrow"><button type="button" id="m-dec" aria-label="减 1 个月">−</button><input id="m-val" type="text" inputmode="numeric" maxlength="3" placeholder="6"><span>个月</span><button type="button" id="m-inc" aria-label="加 1 个月">+</button></div>
-      <button class="btn" type="button" id="m-next" disabled>看推荐</button>
+      <button class="btn" type="button" id="m-next" disabled>下一步</button>
     </div>
   </section>
 
@@ -302,8 +302,66 @@ h2{font-size:24px;letter-spacing:.01em}
   .send textarea{width:100%;border:0;border-radius:14px;background:var(--lilac);padding:14px 16px;font-size:14px;line-height:1.75;resize:none;color:var(--ink)}
   .wa{background:#128c4a;box-shadow:0 10px 24px -14px rgba(18,140,74,.9)}
   .wa:active{background:#0e7a40}
+  .angel{align-items:center;text-align:center;gap:14px;padding:22px 22px 26px}
+  .angel-card{position:relative;width:min(300px,82vw);aspect-ratio:2/3;border-radius:18px;overflow:hidden;padding:0 18px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:var(--ink);
+    background:#f6eef8;box-shadow:0 22px 44px -26px rgba(60,31,84,.6),inset 0 0 0 1px rgba(255,255,255,.7);
+    animation:angel-in .9s var(--ease-out) both;transform-origin:50% 60%}
+  .angel-card .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .angel-card::before{content:"";position:absolute;inset:9px;border-radius:12px;border:1px solid rgba(176,141,62,.55);pointer-events:none}
+  .angel-card > *{position:relative;z-index:1}
+  .angel-card .word{font-family:var(--display);font-weight:700;font-size:36px;line-height:1.15;letter-spacing:.18em;margin-right:-.18em}
+  .angel-card .line{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.8;text-wrap:balance}
+  .angel-card .tag{font-size:12px;color:var(--muted);letter-spacing:.08em}
+  @keyframes angel-in{from{opacity:0;transform:perspective(700px) rotateY(80deg) scale(.92)}}
+  .guide{font-size:16px;line-height:1.95;text-align:left;text-wrap:pretty}
+  .lucky{gap:12px}
+  .lucky-head{display:flex;align-items:center;gap:14px}
+  .swatch{width:52px;height:52px;flex:none;border-radius:50%;background:var(--sw,#fff);box-shadow:inset 0 0 0 1.5px rgba(35,29,53,.12),0 8px 18px -10px var(--sw,rgba(60,31,84,.5))}
+  .lucky-head b{display:block;font-family:var(--display);font-size:22px;line-height:1.4}
+  .lucky-head small{display:block;font-size:13px;color:var(--muted)}
+  .lucky p{font-size:16px;line-height:1.9}
+  .summary{gap:0;padding:8px 20px}
+  .summary div{padding:14px 0;border-top:1px solid var(--line)}
+  .summary div:first-child{border-top:0}
+  .summary dt{font-size:13px;color:var(--muted);letter-spacing:.06em}
+  .summary dd{margin:2px 0 0;font-size:16px;line-height:1.85;white-space:pre-line}
+  .ask{gap:12px}
+  .ask h2{font-size:20px}
+  .yesno{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .thanks{text-align:center;gap:10px;padding:26px 22px}
+  .thanks[hidden]{display:none}
+  .thanks b{font-family:var(--display);font-size:20px}
+  .thanks p{color:var(--muted);font-size:15px}
   </style>
   <section class="screen" id="s7">
+    <div class="card stack angel">
+      <span class="eyebrow">给你的天使讯息</span>
+      <div class="angel-card" id="angel"><img class="art" id="angel-art" alt="" decoding="async"><b class="word" id="angel-word"></b><p class="line" id="angel-line"></p><span class="tag" id="angel-tag"></span></div>
+      <p class="guide" id="angel-guide"></p>
+    </div>
+    <div class="card stack lucky">
+      <span class="eyebrow">你的幸运颜色</span>
+      <div class="lucky-head"><i class="swatch" id="lucky-swatch"></i><div><b id="lucky-name"></b><small id="lucky-from"></small></div></div>
+      <p id="lucky-text"></p>
+    </div>
+    <button class="btn" type="button" data-go="8">看我的完整结果</button>
+  </section>
+
+  <section class="screen" id="s8">
+    <h2>你的能量结果</h2>
+    <dl class="card stack summary" id="summary"></dl>
+    <div class="card stack ask" id="ask">
+      <h2>想了解自己需要的产品吗？</h2>
+      <div class="yesno"><button class="btn" type="button" id="want-yes">是</button><button class="btn alt" type="button" id="want-no">否</button></div>
+    </div>
+    <div class="card stack thanks" id="thanks" hidden>
+      <b>谢谢你的参与 🙏</b>
+      <p>有需要随时联系我们。</p>
+      <button class="btn alt" type="button" id="exit">退出</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s9">
     <div class="card stack">
       <span class="eyebrow">给你的推荐</span>
       <div class="rec"><div class="pair" id="rec-img"></div><div><h2 id="rec-title"></h2><p class="sub" id="rec-sub"></p></div></div>
@@ -335,10 +393,90 @@ const CONFIG = {
   whatsappLink: "",
   saveUrl: "https://script.google.com/macros/s/AKfycbxjh2T2pyP31XCCQtTw6l3-eJJ4wXsTtpLdHfBOn1rqXLdPZPq9Go9CT3WbCv-ZQJ1Amg/exec",
   problems: [
-    { id: "relationship", title: "与伴侣的关系", sub: "想要男朋友/老公在乎自己" },
-    { id: "career", title: "事业财运问题", sub: "想增加生意量/财运顺顺利利" },
-    { id: "healing", title: "自我疗愈 情绪问题", sub: "想要脾气变好/开开心心" }
+    { id: "relationship", title: "与伴侣的关系", sub: "想要男朋友/老公在乎自己", cards: [
+      { word: "被爱", art: "r1", line: "你本来就值得被温柔地爱着，不必用委屈去换。",
+        guide: "你本来就值得被爱，不需要用付出或委屈去换。当你开始温柔地对待自己，听见自己的需要，也更容易让身边的人知道该怎样爱你。今天试着对自己说一句「我已经够好了」，让这份肯定先在心里住下来。" },
+      { word: "信任", art: "r2", line: "看清不安从哪里来，爱会在信任里慢慢长大。",
+        guide: "关系里的不安，常常来自过去受过的伤。这张卡邀请你分辨：哪些是旧伤在说话，哪些是眼前真实发生的事。给彼此一点空间和时间，在一次次坦诚的相处里，信任会慢慢长出来。" },
+      { word: "表达", art: "r3", line: "把心里的话温柔地说出口，对方才听得见。",
+        guide: "很多话你放在心里很久了，以为对方应该懂。这张卡鼓励你，用温柔而清楚的方式，把真实的感受和需要说出来。不必指责，也不必憋着，只要说「我觉得」「我需要」。当你愿意被看见，关系才有机会真正靠近。" },
+      { word: "接纳", art: "r4", line: "接纳彼此的不完美，关系就多了一份轻松。",
+        guide: "没有完美的人，也没有完美的关系。这张卡邀请你，看见对方的不足，也看见自己的不足，然后温柔地接纳。接纳不是委屈自己，而是不再用期待绑住彼此。当你放下「对方应该怎样」，心会轻松一些，爱也更自在。" },
+      { word: "和好", art: "r5", line: "一个拥抱，胜过千言万语的争论。",
+        guide: "最近是不是有些心结还没解开？这张卡提醒你，和好不需要分输赢。如果你觉得安全，也愿意，可以先放下证明自己是对的念头，用一句关心打开僵住的心。你的感受同样重要，不必勉强自己先低头。" },
+      { word: "珍惜", art: "r6", line: "看见身边人的好，爱就在当下。",
+        guide: "我们常常把注意力放在对方做得不够的地方，却忘了对方为你做过的事。这张卡请你今天停下来，想一想身边人的好，并说出你的感谢。当你开始珍惜已经拥有的，关系里的温度会慢慢回来，爱也会变得更踏实。" },
+      { word: "界限", art: "r7", line: "好的爱，是两个人都能自在地做自己。",
+        guide: "爱一个人，不代表要失去自己。这张卡提醒你，清楚地知道自己能给什么、不能接受什么，并温柔而坚定地说出来。健康的界限不会推开对方，反而让两个人都能放松地做自己，关系也因此更长久、更安心。" },
+      { word: "柔软", art: "r8", line: "卸下盔甲，让柔软成为你的力量。",
+        guide: "你习惯用坚强保护自己，怕一放软就会受伤。这张卡想对你说，柔软不是软弱，而是一种勇气。在让你感到安全的人面前，试着卸下一点防备，让对方看见真实的你和你的需要。爱才有空间走进来。" }
+    ] },
+    { id: "career", title: "事业财运问题", sub: "想增加生意量/财运顺顺利利", cards: [
+      { word: "丰盛", art: "c1", line: "留意你已经拥有的，丰盛就从这里开始。",
+        guide: "这张卡带来丰盛的提醒：丰盛不只是金钱，也是时间、健康、人情和你已有的能力。先看看你已经拥有的，放下「不够」的担心。带着感恩，把力气放在眼前能做的事上，丰盛会一点一点变得看得见。" },
+      { word: "行动", art: "c2", line: "想了很久的那件事，今天就迈出第一步。",
+        guide: "你心里已经有方向了，只是一直在等最好的时机。这张卡提醒你，完美的时机很少出现。不必一次做大决定，今天先为目标做一件小事，行动会带来新的力量，也会让路越走越清楚。" },
+      { word: "自信", art: "c3", line: "你的能力比你想的更多，相信自己。",
+        guide: "你常常低估自己，觉得别人比你更好。这张卡想告诉你，你的经验、能力和用心，都是别人拿不走的宝藏。试着肯定自己已经做到的事，带着自信去表达和争取。当你相信自己，别人也会开始相信你。" },
+      { word: "机会", art: "c4", line: "留意身边的小机会，开放地看，稳稳地选。",
+        guide: "机会不一定敲锣打鼓地出现，它常常藏在一次聊天、一个邀请或一个小念头里。这张卡提醒你，最近多留意身边的人和事，对新的可能保持开放。遇到心动的机会，先问清楚、想清楚，再决定要不要说「好」。" },
+      { word: "坚持", art: "c5", line: "给种子一点时间，也看看方向对不对。",
+        guide: "你已经付出很多，却还没看到想要的结果，难免会想放弃。种子在土里的时候，看起来什么都没有发生。这张卡请你问问自己：方向还对吗？如果对，就再给自己一点耐心；如果不对，调整也是一种勇敢。" },
+      { word: "贵人", art: "c6", line: "敞开心，你不必一个人扛。",
+        guide: "你不需要一个人扛下所有事情。这张卡提醒你，身边也许有愿意帮助你、支持你的人，只是还没听到你开口。试着主动分享你的目标，也勇敢请人帮忙。愿意接受帮助，路会走得更轻松一些。" },
+      { word: "清晰", art: "c7", line: "先想清楚真正想要的，方向自然会出现。",
+        guide: "事情太多、想法太乱的时候，很容易原地打转。这张卡邀请你先安静下来，问问自己：我真正想要的是什么？把最重要的一两件事写下来，放下其他的干扰。当目标变得清晰，力量就会集中，方向自然会出现。" },
+      { word: "收获", art: "c8", line: "为小小的成果庆祝，你已经走了很远。",
+        guide: "回头看看这一路，你其实已经做成了不少事。这张卡请你好好肯定自己，也记得为每一个小小的成果庆祝。收获不一定是大数字，也可能是学会的本事、累积的信任。带着感恩继续前进，一步一步来。" }
+    ] },
+    { id: "healing", title: "自我疗愈 情绪问题", sub: "想要脾气变好/开开心心", cards: [
+      { word: "放下", art: "h1", line: "放下不属于你的重担，你会轻松很多。",
+        guide: "你背着很多东西走了很久：别人的期待、过去的委屈、放不下的人和事。这张卡温柔地提醒你，有些重担本来就不属于你。试着一样一样地放下，不是放弃，而是把力气留给真正重要的事。放下之后，你会发现自己轻了很多。" },
+      { word: "平静", art: "h2", line: "深呼吸，答案会在安静里浮现。",
+        guide: "心很乱的时候，越急着找答案，越找不到。这张卡邀请你先停下来，慢慢深呼吸几次，感受身体此刻的感觉。让情绪像水一样慢慢沉淀，答案会在安静里自己浮现。你不需要马上解决一切，先让自己平静下来就好。" },
+      { word: "疗愈", art: "h3", line: "每一道伤口，都可以慢慢长出新的力量。",
+        guide: "那些让你受伤的经历是真实的，你的痛也值得被好好看见。这张卡想告诉你，允许自己慢慢来，不必急着好起来。难过的时候可以难过，也可以向信任的人倾诉。如果觉得撑不住，请让专业的人陪你。" },
+      { word: "喜悦", art: "h4", line: "允许自己开心，快乐不需要理由。",
+        guide: "快乐不需要等到所有问题都解决。今天为自己做一件喜欢的小事：吃一顿好吃的、听一首歌、晒一晒太阳。如果现在还开心不起来，也没关系，先让自己舒服一点就好。喜悦会一点一点回来。" },
+      { word: "宽恕", art: "h5", line: "原谅不必急，等你准备好，是还自己自由。",
+        guide: "心里放不下的怨，最累的其实是你自己。这张卡邀请你，在准备好的时候，慢慢松开对伤害你的人、也对当时不够好的自己的怨。宽恕不代表那件事没关系，也不代表要回到从前。你不必急，按自己的步调来。" },
+      { word: "休息", art: "h6", line: "累了就停一停，休息也是一种前进。",
+        guide: "你一直撑着，把每件事都做好，却很少问自己累不累。这张卡温柔地提醒你，休息不是偷懒，而是为了走更长的路。今天给自己一点安静的时间，好好睡一觉，好好吃一餐。照顾好身体，心也会跟着慢慢恢复。" },
+      { word: "勇气", art: "h7", line: "你比想象中更勇敢，害怕也可以往前走。",
+        guide: "也许有一件事你很想做，却一直不敢开始。这张卡想告诉你，勇敢不是不害怕，而是带着害怕依然往前走。先迈出很小的一步，也可以请信任的人陪着你。你比自己想象中更有力量。" },
+      { word: "自爱", art: "h8", line: "像照顾心爱的人一样，照顾好自己。",
+        guide: "你很会照顾别人，却常常忘了自己。这张卡邀请你，像照顾心爱的人一样照顾自己：听见自己的感受，尊重自己的需要，欣赏自己的好。当你懂得爱自己，心会更踏实，身边的关系也会跟着变得更温暖。" }
+    ] }
   ],
+  luckyFixes: {
+    B49: { base: "紫", name: "紫", hex: "#5d47ab" },
+    B59: { base: "粉红", name: "淡粉红", hex: "#fbdae3" },
+    B64: { base: "透明", name: "透明", hex: null },
+    B74: { base: "绿", name: "淡绿", hex: "#c3e8a5" },
+    B98: { base: "珊瑚", name: "淡珊瑚", hex: "#f2a894" },
+    B105: { base: "珊瑚", name: "珊瑚", hex: "#f08a78" },
+    B109: { base: "橄榄绿", name: "橄榄绿", hex: "#b5c43c" },
+    B111: { base: "橄榄绿", name: "橄榄绿", hex: "#b5c43c" },
+    B122: { base: "橄榄绿", name: "青柠绿", hex: "#a5d63a" },
+    ...Object.fromEntries(["B0", "B1", "B78", "B89", "B90", "B100", "B102", "B103", "B107", "B110", "B114", "B119"].map(id => [id, { hex: "#6b0f45" }]))
+  },
+  luckyColours: {
+    "红": "红色带来活力、勇气和行动力，帮助你脚踏实地，把心里的想法化为行动。",
+    "粉红": "粉红色代表无条件的爱与温柔，提醒你好好爱自己，也温柔地对待身边的人。",
+    "珊瑚": "珊瑚色代表爱的智慧，帮助你在关系里学会接纳，也学会温柔地爱自己。",
+    "橙": "橙色带来喜悦和安定的力量，陪伴你在经历惊吓或波动之后，慢慢找回安稳的感觉。",
+    "金": "金色代表内在的智慧与价值，提醒你看见自己累积的经验和美好。",
+    "黄": "黄色带来阳光般的自信和清晰的思考，提醒你把注意力放回眼前，找回轻松的心情。",
+    "橄榄绿": "橄榄绿代表希望和温柔的力量，帮助你在困难中依然看见前方的路。",
+    "绿": "绿色带来平衡与空间，帮助你找到方向，做出真正适合自己的决定。",
+    "蓝绿": "蓝绿色代表从心出发的表达，帮助你把真实的感受和创意说出来。",
+    "蓝": "蓝色带来平静与信任，帮助你安定下来，清楚而温和地沟通。",
+    "宝蓝": "宝蓝色代表直觉与洞察，帮助你看清事情的本质，相信内在的声音。",
+    "紫": "紫色代表转化与更新，提醒你看看哪些旧的模式可以慢慢放下，为新的开始留出空间。",
+    "洋红": "洋红色代表藏在小事里的爱与关怀，提醒你在日常中照顾好自己和别人。",
+    "深洋红": "深洋红代表深层的自我关爱，提醒你在忙碌中停一停，把自己也放进今天要照顾的名单里。",
+    "透明": "透明代表清晰与通透，提醒你给累积的情绪一个出口，让心里重新透进光。"
+  },
   usage: [
     { id: "never", label: "没有用过", bottles: ["B26", "B105"] },
     { id: "stopped", label: "用过，现在没在用", bottles: ["B26", "B105"], askMonths: true, consultantUpToMonths: 3 },
@@ -350,13 +488,13 @@ const READINGS = {};
 const COLOURS = {"B0":["#2a32a2","#040206"],"B1":["#1364b2","#030105"],"B2":["#145eae","#194eaa"],"B3":["#1566b0","#148d55"],"B4":["#efd91d","#eca629"],"B5":["#f0d028","#e0111f"],"B6":["#d92837","#d52026"],"B7":["#d7d823","#1a8645"],"B8":["#efe01d","#2e6ba7"],"B9":["#19b4e3","#108849"],"B10":["#16aa57","#27b256"],"B11":[null,"#e9adc6"],"B12":[null,"#1276b8"],"B13":[null,"#0f8445"],"B14":[null,"#e8a52e"],"B15":[null,"#5741a7"],"B16":["#7a4fb2","#5842a9"],"B17":["#0b7e42","#44349f"],"B18":["#f1dd2c","#5b3ea3"],"B19":["#e71a27","#6c2698"],"B20":["#1666ba","#f5a8cf"],"B21":["#10753f","#d9bada"],"B22":["#eee72c","#f7bcd2"],"B23":["#fac3c1","#fac4dd"],"B24":["#69449d","#38b1d2"],"B25":["#642f76","#d71c83"],"B26":["#ef8a2e","#eb632a"],"B27":["#e62527","#106f3a"],"B28":["#278243","#e72528"],"B29":["#e73428","#2f59a9"],"B30":["#1576b1","#c72227"],"B31":["#0e8857","#ebb528"],"B32":["#2935a2","#e8aa33"],"B33":["#2b36a2","#16aee3"],"B34":["#fbcfe3","#18b0e0"],"B35":["#fac2d4","#6844ad"],"B36":["#7849ad","#f9bcde"],"B37":["#754ba9","#1761b6"],"B38":["#7047a8","#147a49"],"B39":["#6e3fa6","#d5a944"],"B40":["#e02631","#ecb12d"],"B41":["#f0c224","#f2bc29"],"B42":["#efde29","#f0dc22"],"B43":["#18c2ef","#29a6d5"],"B44":["#a386c3","#8cc7ef"],"B45":["#66cbef","#e41771"],"B46":["#297a40","#e12080"],"B47":["#2734a0","#f0e638"],"B48":["#7151ab",null],"B49":["#1ebded","#5d55b5"],"B50":["#b9d6f0","#b8d8f3"],"B51":["#fdfce0","#fcfac9"],"B52":["#fdf2f3","#fce7eb"],"B53":["#6dcd67","#71ce65"],"B54":[null,null],"B55":[null,"#e71422"],"B56":["#ac95d1","#a289cb"],"B57":["#fce9f0","#bbe1fa"],"B58":["#bfe3f7","#efdae9"],"B59":["#fdfcda",null],"B60":["#2b70a7",null],"B61":["#fbdae3","#faf8b8"],"B62":["#7bd0ec","#5fd2e7"],"B63":["#208b49","#8ed981"],"B64":["#2f9149","#fbfcea"],"B65":["#8c42a5","#e21520"],"B66":["#d7c5e3","#f0afba"],"B67":["#e71e7f","#d32179"],"B68":["#2b4eb4","#5d47ab"],"B69":["#e92280",null],"B70":["#f0dd18",null],"B71":["#fbdae1",null],"B72":["#1061b1","#e95d2e"],"B73":["#efc320",null],"B74":["#fcfcdb","#d2ee9f"],"B75":["#db2467","#2fbce7"],"B76":["#f9dddf","#efba28"],"B77":[null,"#df1287"],"B78":["#6846a9","#091720"],"B79":["#d9872f","#7952af"],"B80":["#e9262a","#f5c1d0"],"B81":["#dfd5ca","#f8ced3"],"B82":["#128352","#d3733e"],"B83":["#41c7f0","#eab72a"],"B84":["#f3ced9","#e51622"],"B85":["#46bce9",null],"B86":[null,"#36c5ee"],"B87":["#f8ad90","#f7ac9a"],"B88":["#0d793f","#1a61c1"],"B89":["#e81724","#080304"],"B90":["#eebc21","#070205"],"B91":["#559837","#538f37"],"B92":["#f6ba89","#507f33"],"B93":["#f5bd8f","#2bc5ee"],"B94":[null,"#fefce3"],"B95":["#e11e67","#ed9a2d"],"B96":["#2631a5","#2733a4"],"B97":["#d8a334","#272f9f"],"B98":["#d6c2e8","#e7a09f"],"B99":["#efea22","#e2c5d6"],"B100":[null,"#080407"],"B101":["#b3e5fb","#d1dfa5"],"B102":["#375c2e","#040206"],"B103":["#aac8f2","#040208"],"B104":["#fdd5de","#e61288"],"B105":["#ea2a21","#ee1823"],"B106":["#eeeb25","#b4a0d8"],"B107":["#15a2d5","#020206"],"B108":["#bbebfa","#d9ef65"],"B109":["#ea1d64","#f1ee49"],"B110":["#f9d5d9","#080404"],"B111":["#1e3ba7","#e9ee68"],"B112":["#17b7e9","#232fa1"],"B113":["#0f934b","#69a539"],"B114":["#ec442e","#070203"],"B115":["#ec8a33","#d5172f"],"B116":["#101dcd","#d41196"],"B117":["#74cae9","#d9212c"],"B118":["#f3bdb1","#cbbbe5"],"B119":["#f73108","#27012a"],"B120":[null,"#f2470d"],"B121":["#e8eb12","#e65a12"],"B122":["#e54466","#dde00e"],"B123":["#f1e541","#080699"]};
 const PEARL = {"B105": "top"};
 const NAMES = {"B0":{"zh":"灵性拯救瓶","en":"Spiritual Rescue"},"B1":{"zh":"身体拯救瓶","en":"Physical Rescue"},"B2":{"zh":"和平之瓶","en":"Peace Bottle"},"B3":{"zh":"心之瓶／亚特兰提斯瓶","en":"Heart Bottle / Atlantis"},"B4":{"zh":"太阳之瓶","en":"Sun Bottle"},"B5":{"zh":"日出／日落瓶","en":"Sunrise / Sunset"},"B6":{"zh":"能量之瓶","en":"Energy Bottle"},"B7":{"zh":"客西马尼花园","en":"Garden of Gethsemane"},"B8":{"zh":"阿努比斯","en":"Anubis"},"B9":{"zh":"水晶洞／超越心之瓶","en":"Crystal Cave / Transcendental Heart"},"B10":{"zh":"去拥抱一棵树","en":"Go Hug a Tree"},"B11":{"zh":"一串花／爱与关怀","en":"A Chain of Flowers"},"B12":{"zh":"新纪元的和平","en":"Peace in the New Aeon"},"B13":{"zh":"新纪元的改变","en":"Change in the New Aeon"},"B14":{"zh":"新纪元的智慧","en":"Wisdom in the New Aeon"},"B15":{"zh":"新纪元的服务","en":"Service in the New Aeon"},"B16":{"zh":"紫罗兰法袍","en":"Violet Robe"},"B17":{"zh":"吟游诗人Ⅰ／希望之瓶","en":"Troubadour I / Hope"},"B18":{"zh":"埃及瓶Ⅰ／转折点","en":"Egyptian Bottle I / Turning Tide"},"B19":{"zh":"生活于物质世界","en":"Living in the Material World"},"B20":{"zh":"星星小孩","en":"Star Child"},"B21":{"zh":"爱的新时代","en":"Love in the New Aeon"},"B22":{"zh":"重生者之瓶","en":"Rebirther's Bottle"},"B23":{"zh":"爱与光","en":"Love and Light"},"B24":{"zh":"新的讯息","en":"A New Message"},"B25":{"zh":"佛罗伦斯·南丁格尔","en":"Florence Nightingale"},"B26":{"zh":"以太体解救瓶／惊吓整合瓶","en":"Etheric Rescue"},"B27":{"zh":"罗宾汉","en":"Robin Hood"},"B28":{"zh":"少女玛丽安","en":"Maid Marian"},"B29":{"zh":"起来，行动吧","en":"Get Up and Go"},"B30":{"zh":"将天堂带到人间","en":"Bringing Heaven to Earth"},"B31":{"zh":"泉源","en":"The Fountain"},"B32":{"zh":"苏菲亚","en":"Sophia"},"B33":{"zh":"海豚瓶／有目的的和平","en":"Dolphin Bottle / Peace with a Purpose"},"B34":{"zh":"维纳斯的诞生","en":"Birth of Venus"},"B35":{"zh":"慈爱","en":"Kindness"},"B36":{"zh":"博爱","en":"Charity"},"B37":{"zh":"地球守护天使","en":"The Guardian Angel Comes to Earth"},"B38":{"zh":"吟游诗人Ⅱ／辨识力","en":"Troubadour II / Discernment"},"B39":{"zh":"埃及瓶Ⅱ／傀儡师","en":"Egyptian Bottle II / The Puppeteer"},"B40":{"zh":"我是","en":"I Am"},"B41":{"zh":"智慧之瓶","en":"Wisdom Bottle"},"B42":{"zh":"收获之瓶","en":"Harvest Bottle"},"B43":{"zh":"创造力","en":"Creativity"},"B44":{"zh":"守护天使","en":"The Guardian Angel"},"B45":{"zh":"爱的呼吸","en":"Breath of Love"},"B46":{"zh":"流浪者","en":"The Wanderer"},"B47":{"zh":"古老的灵魂","en":"The Old Soul"},"B48":{"zh":"疗愈之翼","en":"Wings of Healing"},"B49":{"zh":"新的讯息传递者","en":"The New Messenger"},"B50":{"zh":"艾尔·莫亚大师","en":"El Morya"},"B51":{"zh":"库图弥大师","en":"Kuthumi"},"B52":{"zh":"娜达女士","en":"Lady Nada"},"B53":{"zh":"希拉里昂大师","en":"Hilarion"},"B54":{"zh":"赛拉比斯·贝大师","en":"Serapis Bey"},"B55":{"zh":"基督","en":"The Christ"},"B56":{"zh":"圣哲曼大师","en":"Saint Germain"},"B57":{"zh":"帕拉斯·雅典娜与风神","en":"Pallas Athena & Aeolus"},"B58":{"zh":"猎户座与安吉莉卡","en":"Orion & Angelica"},"B59":{"zh":"波西亚女士","en":"Lady Portia"},"B60":{"zh":"老子与观音","en":"Lao Tsu & Kwan Yin"},"B61":{"zh":"山塔库玛拉与维纳斯库玛拉","en":"Sanat Kumara & Lady Venus Kumara"},"B62":{"zh":"玛哈·乔汉大师","en":"Maha Chohan"},"B63":{"zh":"德瓦·库尔与希拉里昂大师","en":"Djwal Khul & Hilarion"},"B64":{"zh":"德瓦·库尔大师","en":"Djwal Khul"},"B65":{"zh":"头顶天堂，脚踏大地","en":"Head in Heaven, Feet on Earth"},"B66":{"zh":"女演员","en":"The Actress"},"B67":{"zh":"来自上天的爱","en":"Love from Above"},"B68":{"zh":"大天使加百列","en":"Gabriel"},"B69":{"zh":"鸣响的钟","en":"Sounding Bell"},"B70":{"zh":"辉煌的愿景","en":"Vision of Splendour"},"B71":{"zh":"莲花中的珠宝／艾赛尼瓶Ⅱ","en":"Jewel in the Lotus / Essene II"},"B72":{"zh":"小丑","en":"The Clown"},"B73":{"zh":"庄子","en":"Chang Tsu"},"B74":{"zh":"胜利","en":"Triumph"},"B75":{"zh":"顺流而行","en":"Go with the Flow"},"B76":{"zh":"信任","en":"Trust"},"B77":{"zh":"圣杯","en":"The Cup"},"B78":{"zh":"顶轮拯救瓶／转化","en":"Crown Rescue / Transition"},"B79":{"zh":"鸵鸟瓶","en":"The Ostrich Bottle"},"B80":{"zh":"阿提米丝","en":"Artemis"},"B81":{"zh":"无条件的爱","en":"Unconditional Love"},"B82":{"zh":"海中女神","en":"Calypso"},"B83":{"zh":"芝麻开门","en":"Open Sesame"},"B84":{"zh":"风中的蜡烛","en":"Candle in the Wind"},"B85":{"zh":"精灵王之妻","en":"Titania"},"B86":{"zh":"精灵王","en":"Oberon"},"B87":{"zh":"爱的智慧","en":"Love Wisdom"},"B88":{"zh":"玉皇大帝","en":"Jade Emperor"},"B89":{"zh":"能量解救瓶／时代转变","en":"Energy Rescue / Time Shift"},"B90":{"zh":"智慧解救瓶","en":"Wisdom Rescue"},"B91":{"zh":"女性领导力","en":"Feminine Leadership"},"B92":{"zh":"葛雷特","en":"Gretel"},"B93":{"zh":"汉塞尔","en":"Hansel"},"B94":{"zh":"大天使麦可","en":"Archangel Michael"},"B95":{"zh":"大天使加百列","en":"Archangel Gabriel"},"B96":{"zh":"大天使拉斐尔","en":"Archangel Raphael"},"B97":{"zh":"大天使乌列尔","en":"Archangel Uriel"},"B98":{"zh":"大天使圣德芬","en":"Archangel Sandalphon"},"B99":{"zh":"大天使萨德基尔","en":"Archangel Tzadkiel"},"B100":{"zh":"大天使梅塔特隆","en":"Archangel Metatron"},"B101":{"zh":"大天使约菲尔","en":"Archangel Jophiel"},"B102":{"zh":"大天使萨麦尔","en":"Archangel Samael"},"B103":{"zh":"大天使哈尼尔","en":"Archangel Haniel"},"B104":{"zh":"大天使卡麦尔","en":"Archangel Chamael"},"B105":{"zh":"大天使阿兹瑞尔","en":"Archangel Azrael"},"B106":{"zh":"大天使拉吉尔","en":"Archangel Ratziel"},"B107":{"zh":"大天使萨夫基尔","en":"Archangel Tzaphkiel"},"B108":{"zh":"大天使耶利米尔","en":"Archangel Jeremiel"},"B109":{"zh":"大天使萨卡里尔","en":"Archangel Zachariel"},"B110":{"zh":"大天使安布里尔","en":"Archangel Ambriel"},"B111":{"zh":"大天使丹尼尔","en":"Archangel Daniel"},"B112":{"zh":"大天使伊斯拉菲尔","en":"Archangel Israfel"},"B113":{"zh":"大天使卡西尔","en":"Archangel Cassiel"},"B114":{"zh":"大天使拉贵尔","en":"Archangel Raguel"},"B115":{"zh":"大天使凯弥尔与亚列尔","en":"Archangels Khemiel & Ariel"},"B116":{"zh":"麦布女王","en":"Queen Mab"},"B117":{"zh":"潘","en":"Pan"},"B118":{"zh":"回声","en":"Echo"},"B119":{"zh":"席瑞丝","en":"Ceres"},"B120":{"zh":"波赛芬妮","en":"Persephone"},"B121":{"zh":"冥王普鲁托","en":"Pluto"},"B122":{"zh":"波赛顿","en":"Poseidon"},"B123":{"zh":"瑞亚","en":"Rhea"}};
-const COUNT = 124, STEPS = 7;
+const COUNT = 124, STEPS = 9;
 
 const CHANNEL = (location.hash || "").slice(1) === "wa" ? "wa" : "ig";
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const $ = id => document.getElementById(id);
-const S = { step: 0, gender: "", contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "",
+const S = { step: 0, gender: "", wantsProduct: "", readingText: "", contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "",
   sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
 function sprite(el, id) {
   const i = +id.slice(1);
@@ -629,7 +767,6 @@ $("b-next").addEventListener("click", () => {
 });
 
 
-function usageText() { return S.usage.askMonths && S.months ? "用过，约 " + S.months + " 个月没用" : S.usage.label; }
 function recommendedBottles() {
   const u = S.usage;
   return u.askMonths && +S.months <= u.consultantUpToMonths ? [] : u.bottles;
@@ -648,8 +785,70 @@ function toResult() {
       : "你一直有在用，下一瓶用哪个比较适合，咨商师会看你的情况帮你选。";
   }
   S.completed = true;
-  renderMsg(); go(7); save("completed");
+  renderResults(); go(7); save("completed");
 }
+function angelCard() { return S.problem.cards[+S.bottle.slice(1) % S.problem.cards.length]; }
+function renderAngel() {
+  const card = angelCard(), box = $("angel");
+  $("angel-art").src = "cards/" + card.art + ".jpg";
+  $("angel-word").textContent = card.word;
+  $("angel-line").textContent = card.line;
+  $("angel-tag").textContent = S.bottle + " · " + S.problem.title;
+  $("angel-guide").textContent = card.guide;
+  box.style.animation = "none"; void box.offsetWidth; box.style.animation = "";
+}
+function colourName(hex) {
+  if (!hex) return { base: "透明", name: "透明" };
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), light = (max + min) / 2, d = max - min;
+  if (light < 0.15) return { base: "深洋红", name: "深洋红" };
+  const hue = !d ? 0 : (60 * (max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4) + 360) % 360;
+  const pale = light > 0.72;
+  const base = hue >= 345 || hue < 10 ? (pale ? "粉红" : "红") : hue < 30 ? (pale ? "珊瑚" : "橙") : hue < 50 ? "金" : hue < 68 ? "黄"
+    : hue < 105 ? "橄榄绿" : hue < 165 ? "绿" : hue < 200 ? "蓝绿" : hue < 228 ? "蓝" : hue < 248 ? "宝蓝" : hue < 290 ? "紫" : pale ? "粉红" : "洋红";
+  return { base, name: (pale && base !== "粉红" && base !== "珊瑚" ? "淡" : "") + base };
+}
+function lucky() {
+  const fix = CONFIG.luckyFixes[S.bottle] || {}, sampled = (COLOURS[S.bottle] || [])[1] || null, found = colourName(sampled);
+  const base = fix.base || found.base, name = fix.name || found.name;
+  return { hex: "hex" in fix ? fix.hex : sampled, name: name + "色", text: CONFIG.luckyColours[base] };
+}
+function renderLucky() {
+  const l = lucky();
+  $("lucky-swatch").style.setProperty("--sw", l.hex || "#ffffff");
+  $("lucky-name").textContent = l.name;
+  $("lucky-from").textContent = "来自你选的 " + S.bottle + " 下层的颜色";
+  $("lucky-text").textContent = l.text;
+}
+function summaryRows() {
+  const name = NAMES[S.bottle], card = angelCard(), l = lucky();
+  return [
+    ["名字", $("f-name").value.trim()],
+    ["问题", S.problem.title],
+    ["选择号码", S.bottle + (name ? " " + name.zh + " " + name.en : "")],
+    ["号码讲解", S.readingText],
+    ["天使卡片讲解", "「" + card.word + "」" + card.line + "\n" + card.guide],
+    ["幸运颜色", l.name + "：" + l.text],
+    ["电话号码", $("f-phone").value.trim()]
+  ];
+}
+function renderSummary() {
+  $("summary").replaceChildren(...summaryRows().map(([label, value]) => { const d = el("div"); d.append(el("dt", "", label), el("dd", "", value)); return d; }));
+}
+function renderResults() {
+  const bottle = S.bottle;
+  S.readingText = "正在读取……";
+  renderAngel(); renderLucky(); renderSummary(); renderMsg();
+  $("ask").hidden = false; $("thanks").hidden = true;
+  loadReading(bottle).then(text => {
+    if (S.bottle !== bottle) return;
+    S.readingText = text === null ? "网络有点慢，读不到这一瓶的解读。" : text || CONFIG.missingText;
+    renderSummary(); renderMsg();
+  });
+}
+$("want-yes").addEventListener("click", () => { S.wantsProduct = "是"; save("answered"); go(9); });
+$("want-no").addEventListener("click", () => { S.wantsProduct = "否"; save("answered"); $("ask").hidden = true; $("thanks").hidden = false; });
+$("exit").addEventListener("click", () => location.reload());
 CONFIG.usage.forEach(u => {
   const b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.append(el("b", "", u.label));
   b.addEventListener("click", () => {
@@ -670,14 +869,12 @@ $("m-inc").addEventListener("click", () => setMonths((+S.months || 3) + 1));
 $("m-next").addEventListener("click", toResult);
 
 
-function rows() {
-  const r = [["名字", $("f-name").value.trim()]];
-  r.push(["想改善", S.problem.title], ["选的瓶子", S.bottle], ["平衡油", usageText()], ["建议", suggestion()], ["电话", $("f-phone").value.trim()]);
-  return r;
+function message() {
+  const extra = [["推荐", suggestion()]];
+  return "你好，我做完 Aura-soma 测能量了：\n" + summaryRows().concat(extra).map(r => r[0] + "：" + r[1]).join("\n");
 }
-function message() { return "你好，我做完 Aura-soma 测能量了：\n" + rows().map(r => r[0] + "：" + r[1]).join("\n"); }
 function renderMsg() {
-  const m = message(); $("msg").value = m; $("msg").rows = m.split("\n").length;
+  const m = message(); $("msg").value = m; $("msg").rows = m.split("\n").reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 21)), 0);
   $("wa").href = CONFIG.whatsappNumber || !CONFIG.whatsappLink ? "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(m) : CONFIG.whatsappLink;
 }
 function save(event) {
@@ -685,7 +882,7 @@ function save(event) {
   const done = S.completed;
   const record = { sessionId: S.sid, name: $("f-name").value.trim(), phone: $("f-phone").value.trim(), birthday: birthday(), gender: S.gender,
     problem: done ? S.problem.title : "", bottle: done ? S.bottle : "", usage: done ? S.usage.label : "", months: done && S.usage.askMonths ? S.months : "",
-    suggestion: done ? suggestion() : "", entry: CHANNEL, sentVia: S.sentVia };
+    suggestion: done ? suggestion() : "", entry: CHANNEL, sentVia: S.sentVia, wantsProduct: S.wantsProduct };
   const body = JSON.stringify(record);
   if (body === S.lastSaved) return;
   S.lastSaved = body;

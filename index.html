@@ -392,6 +392,7 @@ const CONFIG = {
   whatsappNumber: "60107867678",
   whatsappLink: "",
   saveUrl: "https://script.google.com/macros/s/AKfycbxjh2T2pyP31XCCQtTw6l3-eJJ4wXsTtpLdHfBOn1rqXLdPZPq9Go9CT3WbCv-ZQJ1Amg/exec",
+  ipLookupUrls: ["https://www.cloudflare.com/cdn-cgi/trace", "https://api.seeip.org/jsonip"],
   problems: [
     { id: "relationship", title: "与伴侣的关系", sub: "想要男朋友/老公在乎自己", cards: [
       { word: "被爱", art: "r1", line: "你本来就值得被温柔地爱着，不必用委屈去换。",
@@ -494,15 +495,30 @@ const CHANNEL = (location.hash || "").slice(1) === "wa" ? "wa" : "ig";
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const $ = id => document.getElementById(id);
-const S = { step: 0, gender: "", wantsProduct: "", readingText: "", contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "",
+const S = { step: 0, gender: "", wantsProduct: "", readingText: "", contactGiven: false, completed: false, problem: null, bottle: null, usage: null, months: "", sentVia: "", lastSaved: "", ip: "",
   sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
 function sprite(el, id) {
   const i = +id.slice(1);
   el.style.backgroundPosition = (i % 18 / 17 * 100) + "% " + (Math.floor(i / 18) / 6 * 100) + "%";
 }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const VISIT = { seconds: Array(STEPS + 1).fill(0), since: performance.now(), furthest: 0, lastSent: "" };
+function countDwell(watching) {
+  if (VISIT.since != null) VISIT.seconds[S.step] += (performance.now() - VISIT.since) / 1000;
+  VISIT.since = watching ? performance.now() : null;
+}
+function sendVisit() {
+  if (!CONFIG.saveUrl) return;
+  const body = JSON.stringify({ visit: true, sessionId: S.sid, name: S.contactGiven ? $("f-name").value.trim() : "", ip: S.ip, entry: CHANNEL, furthest: VISIT.furthest, seconds: VISIT.seconds.map(Math.round) });
+  if (body === VISIT.lastSent) return;
+  VISIT.lastSent = body;
+  try { fetch(CONFIG.saveUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body, keepalive: true }).catch(() => {}); } catch (e) {}
+}
 function go(n) {
+  countDwell(true);
   S.step = n;
+  VISIT.furthest = Math.max(VISIT.furthest, n);
+  sendVisit();
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === "s" + n));
   $("stepno").textContent = "第 " + n + " / " + STEPS + " 步";
   $("bar").querySelectorAll("li").forEach((li, i) => { li.classList.toggle("done", i < n); li.classList.toggle("now", i === n - 1); });
@@ -882,7 +898,7 @@ function save(event) {
   const done = S.completed;
   const record = { sessionId: S.sid, name: $("f-name").value.trim(), phone: $("f-phone").value.trim(), birthday: birthday(), gender: S.gender,
     problem: done ? S.problem.title : "", bottle: done ? S.bottle : "", usage: done ? S.usage.label : "", months: done && S.usage.askMonths ? S.months : "",
-    suggestion: done ? suggestion() : "", entry: CHANNEL, sentVia: S.sentVia, wantsProduct: S.wantsProduct };
+    suggestion: done ? suggestion() : "", entry: CHANNEL, sentVia: S.sentVia, wantsProduct: S.wantsProduct, ip: S.ip };
   const body = JSON.stringify(record);
   if (body === S.lastSaved) return;
   S.lastSaved = body;
@@ -929,8 +945,20 @@ waBtn.addEventListener("click", () => {
   const manual = () => showNotice(false, "没能自动复制", "WhatsApp 打开后，请把上面的结果复制过去发送。");
   try { navigator.clipboard.writeText(message()).then(ok, manual); } catch (e) { manual(); }
 });
-window.addEventListener("pagehide", () => save("left"));
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save("left"); });
+async function lookUpIp() {
+  if (!CONFIG.saveUrl) return;
+  for (const url of CONFIG.ipLookupUrls) {
+    try {
+      const answer = await (await fetch(url, { signal: AbortSignal.timeout(READING_TIMEOUT_MS) })).text();
+      const found = /(?:^|[\s{,"])ip"?[=:]\s*"?([0-9a-fA-F:.]{3,45})/.exec(answer);
+      if (found) { S.ip = found[1]; save("ip"); sendVisit(); return; }
+    } catch (e) {}
+  }
+}
+lookUpIp();
+function leave() { countDwell(false); sendVisit(); save("left"); }
+window.addEventListener("pagehide", leave);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); else countDwell(true); });
 </script>
 </body>
 </html>
